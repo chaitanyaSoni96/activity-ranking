@@ -28,7 +28,7 @@ enum IndoorScoring {
         let isGreatOutside = ScoreLabel(outdoor.value) == .great
         return DayScore(
             value: 40 + 0.6 * (100 - outdoor.value),
-            reasons: isGreatOutside ? ["Better weather for being outside"] : outdoor.reasons.map { "Outside: \($0)" }
+            reasons: isGreatOutside ? ["Better weather for being outside"] : outdoor.reasons.enumerated().map { $0 == 0 ? "Outside: \($1)" : $1 }
         )
     }
 }

@@ -50,5 +50,7 @@ struct OutdoorScoringTests {
         let gale = IndoorScoring.score(outdoor: score { $0.gust = 90 })
         #expect(abs(gale.value - 94) < 1e-9)
         #expect(gale.reasons.first == "Outside: Gusts to 90 km/h")
+        let wetGale = IndoorScoring.score(outdoor: score { $0.gust = 90; $0.rain = 20 })
+        #expect(wetGale.reasons == ["Outside: Gusts to 90 km/h", "Rain 20 mm"])
     }
 }
