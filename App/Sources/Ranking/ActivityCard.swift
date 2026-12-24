@@ -12,11 +12,9 @@ struct ActivityCard: View {
             if let score = activity.weekScore {
                 Button(action: toggle) { summary(score) }
                     .buttonStyle(.plain)
-                    .accessibilityElement(children: .ignore)
                     .accessibilityLabel(spokenSummary(score))
                     .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
                     .accessibilityHint("Shows or hides each day")
-                    .accessibilityAddTraits(.isButton)
                     .accessibilityIdentifier("card-\(activity.activity)")
                 DayStrip(days: activity.days)
                 if isExpanded {

@@ -63,7 +63,7 @@ public struct OpenMeteoClient: WeatherService {
         guard var components = URLComponents(string: base) else { throw APIError.unexpectedResponse }
         components.queryItems = query.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }
         guard let url = components.url else { throw APIError.unexpectedResponse }
-        return try JSONDecoder().decode(Response.self, from: await load(URLRequest(url: url, timeoutInterval: 10)))
+        return try JSONDecoder().decode(Response.self, from: await load(URLRequest(url: url, timeoutInterval: 6)))
     }
 
     /// Tries a second time if the connection drops or the server has a problem, because Open-Meteo does both now and then.
