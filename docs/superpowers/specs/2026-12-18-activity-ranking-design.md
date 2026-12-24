@@ -30,7 +30,7 @@ Weather comes from Open-Meteo, with no key needed. Its data is CC BY 4.0. The sk
 - Opening a place sends 3 requests in parallel, or 4 near a ski area.
 - A search with no matches returns no `results` key; treat it as an empty list.
 
-**Finding the ski area.** The app bundles 3,384 areas (153 KB): operating, downhill, at least one lift and 100 m of height difference. Among those within 25 km of the town, pick the highest `lifts / (km + 5)^2`. A committed script builds the list.
+**Finding the ski area.** The app bundles 3,384 areas (174 KB): operating, downhill, at least one lift and 100 m of height difference. Among those within 25 km of the town, pick the highest `lifts / (km + 5)^2`. A committed script builds the list.
 
 **When something is missing**
 

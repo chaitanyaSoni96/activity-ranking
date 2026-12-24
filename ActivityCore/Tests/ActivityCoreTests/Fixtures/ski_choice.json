@@ -1,0 +1,13 @@
+{
+ "newquay": null,
+ "mayrhofen": {
+  "name": "Mayrhofen Hippach",
+  "lat": 47.165,
+  "lon": 11.792,
+  "base": 616,
+  "top": 2468,
+  "lifts": 54
+ },
+ "london": null,
+ "chicago": null
+}
