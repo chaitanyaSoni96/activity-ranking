@@ -134,7 +134,7 @@ def score_place(name, area):
         ski_depth = repaired_depth(ski, days)
         ski_temp, ski_snow, ski_sun = (daily(ski, f) for f in ("temperature_2m_max", "snowfall_sum", "sunshine_duration"))
     for d in days:
-        share = None if sun[d] is None or not light[d] else sun[d] / light[d]
+        share = None if sun[d] is None or light[d] is None else sun[d] / light[d] if light[d] else 0
         out = outdoor(rain[d], temp[d], share, wind[d], gust[d], storm_flag[d])
         result["outdoor"].append(out)
         result["indoor"].append(None if out is None else 40 + .6 * (100 - out))

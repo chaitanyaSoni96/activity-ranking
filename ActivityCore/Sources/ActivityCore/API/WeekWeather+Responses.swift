@@ -18,8 +18,10 @@ extension WeekWeather {
             days: days.map { day in
                 var outdoor: OutdoorInputs?
                 if let rain = rain[day], let temperature = temperature[day], let sunshine = sunshine[day],
-                   let daylight = daylight[day], daylight > 0, let speed = wind.speed[day], let gust = wind.gust[day], let stormy = stormy[day] {
-                    outdoor = OutdoorInputs(rain: rain, maxTemperature: temperature, sunShare: sunshine / daylight, wind: speed, gust: gust, stormy: stormy)
+                   let daylight = daylight[day], let speed = wind.speed[day], let gust = wind.gust[day], let stormy = stormy[day] {
+                    // Daylight is zero in polar night.
+                    let sunShare = daylight > 0 ? sunshine / daylight : 0
+                    outdoor = OutdoorInputs(rain: rain, maxTemperature: temperature, sunShare: sunShare, wind: speed, gust: gust, stormy: stormy)
                 }
                 var surf: SurfInputs?
                 if let height = waveHeight[day], let period = wavePeriod[day], let speed = wind.speed[day], let stormy = stormy[day] {

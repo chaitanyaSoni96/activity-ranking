@@ -23,7 +23,8 @@ struct WeatherTable: Decodable {
         self.columns = columns
     }
 
-    /// Known values by day. Times are already local to the place, so clock changes need no special care.
+    /// Known values by day. Open-Meteo uses one UTC offset for the whole response, so in a week when the
+    /// clocks change, hours after the change are one off from local time.
     func byDay(_ field: String, daytimeOnly: Bool = true) -> [CalendarDay: [Double]] {
         var result: [CalendarDay: [Double]] = [:]
         for (time, value) in zip(times, columns[field] ?? []) {

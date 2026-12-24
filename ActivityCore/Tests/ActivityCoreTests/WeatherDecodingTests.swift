@@ -31,10 +31,9 @@ struct WeatherDecodingTests {
         #expect(depth.sorted { $0.key < $1.key }.map { ($0.value * 100).rounded() } == [20, 50, 60])
     }
 
-    @Test func onlyDaytimeHoursCountAndClockChangesAreHarmless() throws {
-        // Clocks go back: 01:00 appears twice. The night gust and the 19:00 value must be ignored.
-        let times = ["01:00", "01:00", "07:00", "08:00", "18:00", "19:00"].map { "2026-11-01T\($0)" }
-        let table = try forecast(hourly: ["time": times, "x": [90, 95, 80, 1, 3, 99]], daily: ["time": ["2026-11-01"]]).hourly
+    @Test func onlyDaytimeHoursCount() throws {
+        let times = ["01:00", "07:00", "08:00", "18:00", "19:00"].map { "2026-11-01T\($0)" }
+        let table = try forecast(hourly: ["time": times, "x": [90, 80, 1, 3, 99]], daily: ["time": ["2026-11-01"]]).hourly
         #expect(table.byDay("x") == [CalendarDay("2026-11-01"): [1, 3]])
     }
 
@@ -70,5 +69,24 @@ struct WeatherDecodingTests {
         let week = try WeekWeather(town: town, storm: nil, sea: nil, skiArea: nil, ski: nil)
         #expect(week.days[0].outdoor?.gust == 30)
         #expect(week.days[1].outdoor == nil)
+    }
+
+    private func townDay(daylight: Double, wind: [Double] = [10, 10], directions: [Double] = [0, 0]) throws -> WeekWeather {
+        let town = try forecast(
+            hourly: ["time": ["2026-12-24T09:00", "2026-12-24T15:00"], "wind_speed_10m": wind, "wind_gusts_10m": [20, 20], "wind_direction_10m": directions,
+                     "precipitation": [0, 0], "snow_depth": [0, 0], "weather_code": [1, 1], "cape": [0, 0]],
+            daily: ["time": ["2026-12-24"], "temperature_2m_max": [2], "snowfall_sum": [0], "sunshine_duration": [0], "daylight_duration": [daylight]]
+        )
+        let sea = try forecast(hourly: ["time": ["2026-12-24T09:00", "2026-12-24T15:00"], "wave_height": [1, 1], "wave_period": [9, 9]], daily: ["time": ["2026-12-24"]])
+        return try WeekWeather(town: town, storm: nil, sea: sea, skiArea: nil, ski: nil)
+    }
+
+    @Test func polarNightCountsAsNoSunNotMissingData() throws {
+        #expect(try townDay(daylight: 0).days[0].outdoor?.sunShare == 0)
+    }
+
+    @Test func windDirectionComesFromTheWindiestHour() throws {
+        #expect(try townDay(daylight: 3600, wind: [10, 30], directions: [90, 270]).days[0].surf?.windDirection == 270)
+        #expect(try townDay(daylight: 3600, wind: [30, 10], directions: [90, 270]).days[0].surf?.windDirection == 90)
     }
 }
