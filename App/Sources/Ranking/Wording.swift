@@ -44,7 +44,7 @@ extension ScoreLabel {
 extension RankedActivity.Unavailable {
     var message: String {
         switch self {
-        case .noSea: "Not available here: no sea nearby"
+        case .noSea: "No surf here"
         case .noSkiArea: "No ski area within 25 km"
         case .couldNotLoad: "Couldn’t load. Pull down to try again."
         case .noData: "No forecast data for this place"
