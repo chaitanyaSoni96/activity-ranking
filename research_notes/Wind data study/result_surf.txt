@@ -1,0 +1,21 @@
+newquay: n=364 spearman with chop share: wind 0.71 gust 0.72 | full-day wind 0.62 gust 0.64
+biarritz: n=364 spearman with chop share: wind 0.78 gust 0.74 | full-day wind 0.71 gust 0.67
+santacruz: n=364 spearman with chop share: wind 0.36 gust 0.30 | full-day wind 0.31 gust 0.26
+bondi: n=364 spearman with chop share: wind 0.82 gust 0.77 | full-day wind 0.79 gust 0.76
+pooled chop share of wave energy (median), by sustained wind and direction; n in brackets
+  0-10: all 0.00 (99) off 0.00 (37) cross 0.00 (22) on 0.00 (40)
+  10-15: all 0.00 (454) off 0.00 (127) cross 0.01 (97) on 0.00 (230)
+  15-20: all 0.03 (432) off 0.03 (95) cross 0.05 (132) on 0.02 (205)
+  20-25: all 0.11 (249) off 0.10 (46) cross 0.11 (79) on 0.12 (124)
+  25-30: all 0.17 (106) off 0.15 (27) cross 0.10 (25) on 0.27 (54)
+  30-40: all 0.31 (89) off 0.18 (16) cross 0.34 (19) on 0.34 (54)
+  40-99: all 0.30 (27) off 0.28 (3) cross 0.43 (2) on 0.32 (22)
+pooled by gust
+  0-20: n=236 chop 0.00 median wind 11 | draft surf wind subscore 96
+  20-30: n=385 chop 0.00 median wind 14 | draft surf wind subscore 86
+  30-40: n=351 chop 0.03 median wind 17 | draft surf wind subscore 78
+  40-50: n=234 chop 0.10 median wind 21 | draft surf wind subscore 63
+  50-60: n=148 chop 0.19 median wind 27 | draft surf wind subscore 44
+  60-80: n=84 chop 0.32 median wind 33 | draft surf wind subscore 24
+  80-200: n=18 chop 0.36 median wind 47 | draft surf wind subscore 0
+gust>=60 days: 102 of which sustained<30: 21  <40: 75

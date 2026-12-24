@@ -1,0 +1,11 @@
+zurich: storm days 6, visitors vs expected given their rain/sun +6% +-11; median rain 3.5 mm, median gust 46
+   storm days with <2 mm rain and gust<50: 1
+melbourne: storm days 10, visitors vs expected given their rain/sun -0% +-7; median rain 8.1 mm, median gust 51
+   storm days with <2 mm rain and gust<50: 0
+seattle storm days 0
+seattle forecast storm days (08-18) 0 severe storm/tornado warning days 1 both 0
+chicago forecast storm days (08-18) 2 severe storm/tornado warning days 22 both 1
+newyork forecast storm days (08-18) 0 severe storm/tornado warning days 10 both 0
+truckee forecast storm days (08-18) 0 severe storm/tornado warning days 2 both 0
+santacruz forecast storm days (08-18) 0 severe storm/tornado warning days 4 both 0
+pooled [2, 39, 1, 1820]

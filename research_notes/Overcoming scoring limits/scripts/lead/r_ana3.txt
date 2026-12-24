@@ -1,0 +1,27 @@
+700 hPa daytime max by lead (runs every 2 days, Apr + Oct-Dec 2026): vs archive short-range, and vs measured summit gust
+  lead 0: n=75 MAE 3.2 bias -1.8 km/h | ski limit moved 10+ pts on 9% of days; days >=50 in archive also >=50 here 60% (n=10) | vs station: spearman 0.84 AUC>=72 0.91 (7 bad days); >=50 flags 6, right 83%, catches 71%
+  lead 1: n=75 MAE 4.6 bias -2.9 km/h | ski limit moved 10+ pts on 7% of days; days >=50 in archive also >=50 here 80% (n=10) | vs station: spearman 0.83 AUC>=72 0.99 (6 bad days); >=50 flags 8, right 75%, catches 100%
+  lead 2: n=75 MAE 6.5 bias -2.6 km/h | ski limit moved 10+ pts on 4% of days; days >=50 in archive also >=50 here 70% (n=10) | vs station: spearman 0.69 AUC>=72 0.94 (5 bad days); >=50 flags 9, right 33%, catches 60%
+  lead 3: n=75 MAE 7.7 bias -4.1 km/h | ski limit moved 10+ pts on 12% of days; days >=50 in archive also >=50 here 67% (n=12) | vs station: spearman 0.62 AUC>=72 0.83 (9 bad days); >=50 flags 9, right 67%, catches 67%
+  lead 4: n=75 MAE 8.8 bias -4.1 km/h | ski limit moved 10+ pts on 11% of days; days >=50 in archive also >=50 here 50% (n=10) | vs station: spearman 0.53 AUC>=72 0.81 (7 bad days); >=50 flags 5, right 60%, catches 43%
+  lead 5: n=75 MAE 10.9 bias -3.9 km/h | ski limit moved 10+ pts on 11% of days; days >=50 in archive also >=50 here 20% (n=10) | vs station: spearman 0.50 AUC>=72 0.96 (6 bad days); >=50 flags 3, right 67%, catches 33%
+  lead 6: n=75 MAE 11.3 bias -4.8 km/h | ski limit moved 10+ pts on 12% of days; days >=50 in archive also >=50 here 30% (n=10) | vs station: spearman 0.43 AUC>=72 0.68 (5 bad days); >=50 flags 5, right 20%, catches 20%
+  lead 7: n=75 MAE 14.8 bias -0.4 km/h | ski limit moved 10+ pts on 20% of days; days >=50 in archive also >=50 here 38% (n=13) | vs station: spearman 0.29 AUC>=72 0.76 (10 bad days); >=50 flags 9, right 56%, catches 50%
+MULTI-YEAR Swiss: Nov-Apr seasons; spearman with summit gust (town wind / town gust / 700) and flag skill
+  2021-22: n=543 bad 86 | 0.38 0.72 0.77 ; 0.14 0.65 0.68 ; 0.12 0.48 0.87 | AUC 0.60 0.71 0.92 | 700>=50 flags 45 right 82% catches 43% | town gust>=50 flags 97 catches 37%
+  2022-23: n=543 bad 82 | 0.50 0.61 0.76 ; 0.55 0.47 0.62 ; 0.64 0.57 0.88 | AUC 0.75 0.72 0.91 | 700>=50 flags 56 right 86% catches 59% | town gust>=50 flags 6 catches 2%
+  2023-24: n=546 bad 152 | 0.60 0.70 0.77 ; 0.70 0.70 0.85 ; 0.72 0.69 0.91 | AUC 0.79 0.78 0.92 | 700>=50 flags 154 right 75% catches 76% | town gust>=50 flags 11 catches 6%
+  2024-25: n=542 bad 76 | 0.66 0.73 0.82 ; 0.71 0.71 0.79 ; 0.60 0.64 0.92 | AUC 0.85 0.82 0.93 | 700>=50 flags 76 right 67% catches 67% | town gust>=50 flags 0 catches 0%
+  2025-26: n=384 bad 45 | 0.47 0.60 0.76 ; 0.63 0.69 0.79 ; 0.50 0.58 0.88 | AUC 0.80 0.81 0.94 | 700>=50 flags 44 right 66% catches 64% | town gust>=50 flags 5 catches 9%
+    pooled 700 0-30: 3% dangerous (n=1604)
+    pooled 700 30-40: 10% dangerous (n=341)
+    pooled 700 40-50: 29% dangerous (n=238)
+    pooled 700 50-60: 56% dangerous (n=153)
+    pooled 700 60-70: 79% dangerous (n=103)
+    pooled 700 70-300: 96% dangerous (n=119)
+MULTI-YEAR US warnings vs gust
+  2023: city-days 1825 warning days 29 | mean within-city AUC sustained/gust 0.947 0.957 | 0-40: 0% (1509) 40-50: 3% (183) 50-60: 8% (83) 60-70: 23% (30) 70-80: 27% (15) 80-300: 0% (5) | warn days with sustained<40: 28
+  2024: city-days 1830 warning days 32 | mean within-city AUC sustained/gust 0.960 0.973 | 0-40: 0% (1473) 40-50: 2% (174) 50-60: 7% (117) 60-70: 23% (39) 70-80: 50% (16) 80-300: 27% (11) | warn days with sustained<40: 29
+  2025: city-days 1825 warning days 48 | mean within-city AUC sustained/gust 0.954 0.973 | 0-40: 0% (1470) 40-50: 1% (180) 50-60: 7% (84) 60-70: 37% (51) 70-80: 50% (24) 80-300: 44% (16) | warn days with sustained<40: 42
+  2026: city-days 1820 warning days 36 | mean within-city AUC sustained/gust 0.941 0.975 | 0-40: 0% (1487) 40-50: 2% (200) 50-60: 9% (78) 60-70: 24% (33) 70-80: 69% (16) 80-300: 67% (6) | warn days with sustained<40: 31
+  pooled earlier years 0-40: 0% (4452) 40-50: 2% (537) 50-60: 7% (284) 60-70: 29% (120) 70-80: 44% (55) 80-300: 31% (32) gust<warning median 65

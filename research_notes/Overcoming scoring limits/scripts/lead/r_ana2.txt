@@ -1,0 +1,42 @@
+STATION: outdoor score from forecast vs from Swiss station (no storm flag); MAE (bias) label-changed%, and T/rain/wind/gust MAE
+  zurich     lead 0: n=353 score MAE 5.4 (+2.9) label 16% | T 0.9 rain 0.5 sun 1.7 wind 2.9 gust 6.3
+  zurich     lead 1: n=353 score MAE 6.2 (+2.5) label 17% | T 1.3 rain 0.7 sun 1.9 wind 3.1 gust 7.1
+  zurich     lead 3: n=353 score MAE 7.3 (+1.6) label 23% | T 1.4 rain 1.0 sun 2.2 wind 3.0 gust 6.9
+  zurich     lead 5: n=353 score MAE 10.2 (+1.5) label 31% | T 1.9 rain 1.3 sun 3.0 wind 3.9 gust 9.1
+  zurich     lead 6: n=353 score MAE 10.6 (+2.1) label 31% | T 2.1 rain 1.3 sun 3.1 wind 4.3 gust 10.3
+  zurich     lead 7: n=353 score MAE 11.6 (+3.1) label 35% | T 2.4 rain 1.3 sun 4.0 wind 5.1 gust 14.5
+  davos      lead 0: n=354 score MAE 5.7 (+2.7) label 23% | T 1.0 rain 0.7 sun 3.5 wind 6.1 gust 8.2
+  davos      lead 1: n=354 score MAE 6.1 (+1.5) label 22% | T 1.2 rain 1.0 sun 3.4 wind 6.5 gust 8.7
+  davos      lead 3: n=354 score MAE 7.2 (+2.2) label 22% | T 1.4 rain 1.1 sun 3.2 wind 8.1 gust 7.8
+  davos      lead 5: n=354 score MAE 9.1 (+1.0) label 29% | T 1.8 rain 1.5 sun 3.6 wind 8.2 gust 9.5
+  davos      lead 6: n=354 score MAE 9.1 (+2.4) label 29% | T 2.2 rain 1.3 sun 3.8 wind 8.1 gust 9.6
+  davos      lead 7: n=354 score MAE 11.0 (+1.5) label 37% | T 2.7 rain 1.7 sun 4.8 wind 9.2 gust 18.7
+  engelberg  lead 0: n=351 score MAE 6.5 (+4.5) label 23% | T 1.4 rain 0.8 sun 3.9 wind 5.1 gust 9.7
+  engelberg  lead 1: n=351 score MAE 7.7 (+3.4) label 27% | T 1.6 rain 1.4 sun 3.9 wind 5.8 gust 11.6
+  engelberg  lead 3: n=351 score MAE 7.6 (+2.2) label 26% | T 1.5 rain 1.4 sun 3.5 wind 5.5 gust 6.6
+  engelberg  lead 5: n=351 score MAE 10.3 (+1.9) label 36% | T 2.2 rain 1.7 sun 3.9 wind 6.1 gust 7.4
+  engelberg  lead 6: n=351 score MAE 10.8 (+1.8) label 34% | T 2.6 rain 1.8 sun 4.1 wind 6.0 gust 8.1
+  engelberg  lead 7: n=351 score MAE 11.5 (+1.7) label 39% | T 2.8 rain 2.0 sun 5.2 wind 7.8 gust 18.0
+SHRINK later days towards the place mean of the month (leave-year-in, latest run): MAE at lead 5,6 for weight on forecast; and label change
+  outdoor lead 3 1: 7.5/23% 0.9: 7.3/22% 0.8: 7.4/23% 0.7: 7.7/23% 0.6: 8.1/24% 0.5: 8.6/25%
+  outdoor lead 5 1: 9.8/28% 0.9: 9.5/28% 0.8: 9.4/28% 0.7: 9.4/28% 0.6: 9.6/28% 0.5: 9.8/29%
+  outdoor lead 6 1: 11.1/31% 0.9: 10.7/30% 0.8: 10.4/30% 0.7: 10.3/30% 0.6: 10.3/30% 0.5: 10.4/30%
+  surf lead 3 1: 7.8/24% 0.9: 7.8/24% 0.8: 8.2/24% 0.7: 9.0/27% 0.6: 9.9/30% 0.5: 11.0/34%
+  surf lead 5 1: 9.6/28% 0.9: 9.4/28% 0.8: 9.6/28% 0.7: 10.2/30% 0.6: 10.9/33% 0.5: 11.7/36%
+  surf lead 6 1: 10.7/31% 0.9: 10.5/31% 0.8: 10.6/32% 0.7: 11.0/34% 0.6: 11.6/36% 0.5: 12.3/40%
+LAGGED SPREAD (|lead k - lead k+1| of the same day, needs yesterday's forecast) vs error at lead k: spearman
+  outdoor lead 2: n=3276 rho 0.41; mean error in low/mid/high spread third 4.1 4.8 10.7
+  outdoor lead 4: n=3276 rho 0.37; mean error in low/mid/high spread third 5.4 6.8 13.4
+  outdoor lead 6: n=3276 rho 0.35; mean error in low/mid/high spread third 7.0 8.9 17.4
+  surf lead 2: n=1092 rho 0.26; mean error in low/mid/high spread third 5.9 5.7 8.7
+  surf lead 4: n=1092 rho 0.27; mean error in low/mid/high spread third 6.4 7.6 11.1
+  surf lead 6: n=1092 rho 0.24; mean error in low/mid/high spread third 8.4 8.0 15.8
+ENSEMBLE stored mean+spread (ECMWF 0.25) at leads 2,4,6 vs error, ~90 days
+  lead 2: n=540 spearman spread~error T 0.27 rain 0.81 wind 0.22 | outdoor score 0.49; mean score error low/mid/high third 4.0 5.2 11.2 [('zurich', 90, 0.49), ('chicago', 90, 0.6), ('melbourne', 90, 0.46), ('davos', 90, 0.71), ('newquay', 90, 0.27), ('bondi', 90, 0.46)]
+  lead 4: n=540 spearman spread~error T 0.32 rain 0.73 wind 0.18 | outdoor score 0.46; mean score error low/mid/high third 4.8 8.0 13.4 [('zurich', 90, 0.47), ('chicago', 90, 0.54), ('melbourne', 90, 0.35), ('davos', 90, 0.62), ('newquay', 90, 0.3), ('bondi', 90, 0.41)]
+  lead 6: n=540 spearman spread~error T 0.23 rain 0.65 wind 0.31 | outdoor score 0.39; mean score error low/mid/high third 6.7 10.5 14.6 [('zurich', 90, 0.34), ('chicago', 90, 0.46), ('melbourne', 90, 0.35), ('davos', 90, 0.51), ('newquay', 90, 0.22), ('bondi', 90, 0.39)]
+SCORE LEVEL as free confidence signal: outdoor error at leads 4-6 by forecast rain
+  rain 0-0.1: n=5706 mean err 5.9
+  rain 0.1-1: n=1738 mean err 12.1
+  rain 1-5: n=1617 mean err 16.2
+  rain 5-999: n=767 mean err 20.4

@@ -1,0 +1,9 @@
+chicago: n=364 period p10/50/90 2.5/3.5/5.5 | days period<6s 94% <5s 85% <7s 97% | uncapped draft score on <6s days: max 76, >=50 on 158 days
+toronto: n=364 period p10/50/90 2.4/3.1/4.4 | days period<6s 99% <5s 95% <7s 100% | uncapped draft score on <6s days: max 76, >=50 on 134 days
+cleveland: n=364 period p10/50/90 2.5/3.4/4.5 | days period<6s 100% <5s 97% <7s 100% | uncapped draft score on <6s days: max 75, >=50 on 147 days
+newquay: n=364 period p10/50/90 6.5/9.7/13.3 | days period<6s 5% <5s 1% <7s 16% | uncapped draft score on <6s days: max 76, >=50 on 19 days
+biarritz: n=364 period p10/50/90 7.5/11.2/14.0 | days period<6s 1% <5s 0% <7s 6% | uncapped draft score on <6s days: max 76, >=50 on 4 days
+santacruz: n=364 period p10/50/90 9.3/11.0/13.7 | days period<6s 0% <5s 0% <7s 0% | uncapped draft score on <6s days: max 0, >=50 on 0 days
+bondi: n=364 period p10/50/90 7.5/8.9/10.9 | days period<6s 0% <5s 0% <7s 2% | uncapped draft score on <6s days: max 75, >=50 on 1 days
+barcelona: n=364 period p10/50/90 4.0/5.5/7.4 | days period<6s 67% <5s 37% <7s 84% | uncapped draft score on <6s days: max 76, >=50 on 128 days
+telaviv: n=364 period p10/50/90 5.2/6.4/8.0 | days period<6s 32% <5s 5% <7s 69% | uncapped draft score on <6s days: max 76, >=50 on 108 days

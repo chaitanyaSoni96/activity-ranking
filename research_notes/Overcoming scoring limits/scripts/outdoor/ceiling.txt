@@ -1,0 +1,24 @@
+city | current rho | locally trained flexible model, held-out weeks (rho, R2) | share of ALL day-to-day variance (calendar in) | counter agreement (halves) -> max rho
+zurich     0.629 | boosted 0.672 R2=0.50 ; local bands 0.683 R2=0.50 | calendar explains 84% of raw variance | reliability 0.50 -> max rho about 0.71
+dublin     0.448 | boosted 0.574 R2=0.41 ; local bands 0.523 R2=0.34 | calendar explains 95% of raw variance | reliability 0.74 -> max rho about 0.86
+seattle    0.801 | boosted 0.766 R2=0.61 ; local bands 0.841 R2=0.72 | calendar explains 53% of raw variance | 
+chicago    0.641 | boosted 0.709 R2=0.57 ; local bands 0.794 R2=0.66 | calendar explains 81% of raw variance | 
+nyc        0.737 | boosted 0.663 R2=0.61 ; local bands 0.755 R2=0.64 | calendar explains 54% of raw variance | 
+dc         0.578 | boosted 0.641 R2=0.48 ; local bands 0.705 R2=0.54 | calendar explains 76% of raw variance | 
+seoul      0.676 | boosted 0.442 R2=0.34 ; local bands 0.716 R2=0.62 | calendar explains 75% of raw variance | 
+melbourne  0.599 | boosted 0.619 R2=0.57 ; local bands 0.641 R2=0.53 | calendar explains 31% of raw variance | reliability 0.94 -> max rho about 0.97
+austin     0.493 | boosted 0.517 R2=0.45 ; local bands 0.549 R2=0.49 | calendar explains 64% of raw variance | 
+brisbane   0.581 | boosted 0.558 R2=0.45 ; local bands 0.612 R2=0.50 | calendar explains 78% of raw variance | reliability 0.53 -> max rho about 0.73
+mean       [0.618 0.616 0.682 0.499 0.557 0.691]
+current as share of best local model rho: mean 0.898 range 0.78 0.98
+
+Every Monday-Sunday week with 7 usable days: the day the score puts first
+  random day               in the week's top 3: 43%   turnout vs that week's average: -1% (mean of cities)
+  draft                    in the week's top 3: 71%   turnout vs that week's average: +20% (mean of cities)
+  current                  in the week's top 3: 72%   turnout vs that week's average: +22% (mean of cities)
+  HCI                      in the week's top 3: 68%   turnout vs that week's average: +19% (mean of cities)
+  multiplicative           in the week's top 3: 72%   turnout vs that week's average: +22% (mean of cities)
+  refit weights (LOCO)     in the week's top 3: 71%   turnout vs that week's average: +21% (mean of cities)
+  refit bands (LOCO)       in the week's top 3: 72%   turnout vs that week's average: +23% (mean of cities)
+  perfect                  in the week's top 3: 100%   turnout vs that week's average: +40% (mean of cities)
+  weeks: {'zurich': 139, 'dublin': 191, 'seattle': 183, 'chicago': 189, 'nyc': 79, 'dc': 89, 'seoul': 33, 'melbourne': 97, 'austin': 185, 'brisbane': 122}

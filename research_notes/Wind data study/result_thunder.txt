@@ -1,0 +1,20 @@
+chicago: days 363 thunder observed 28 | code flagged 2, correct 1 | AUC cape 0.80 -LI 0.82 rain 0.79 cape-in-wet-hour 0.70 | LI present 363
+newyork: days 364 thunder observed 11 | code flagged 0, correct 0 | AUC cape 0.93 -LI 0.93 rain 0.85 cape-in-wet-hour 0.83 | LI present 364
+miami: days 183 thunder observed 41 | code flagged 0, correct 0 | AUC cape 0.79 -LI 0.81 rain 0.67 cape-in-wet-hour 0.67 | LI present 183
+seattle: days 363 thunder observed 4 | code flagged 0, correct 0 | AUC cape 0.77 -LI 0.71 rain 0.93 cape-in-wet-hour 0.79 | LI present 363
+zurich: days 123 thunder observed 18 | code flagged 6, correct 6 | AUC cape 0.83 -LI 0.83 rain 0.73 cape-in-wet-hour 0.70 | LI present 123
+barcelona: days 123 thunder observed 9 | code flagged 5, correct 4 | AUC cape 0.54 -LI 0.59 rain 0.86 cape-in-wet-hour 0.76 | LI present 123
+melbourne: days 52 thunder observed 3 | code flagged 3, correct 0 | AUC cape 0.63 -LI 0.81 rain 0.86 cape-in-wet-hour 0.73 | LI present 52
+sydney missing FileNotFoundError
+pooled days 1571 thunder 114
+  weather code: flags 16 precision 69% catches 10% F1 0.17 | catches by city: chi 1/28 new 0/11 mia 0/41 sea 0/4 zur 6/18 bar 4/9 mel 0/3 syd 0/0
+  CAPE>=200 in a wet hour: flags 111 precision 41% catches 40% F1 0.41 | catches by city: chi 10/28 new 8/11 mia 19/41 sea 0/4 zur 4/18 bar 4/9 mel 1/3 syd 0/0
+  CAPE>=300 in a wet hour: flags 98 precision 42% catches 36% F1 0.39 | catches by city: chi 8/28 new 6/11 mia 19/41 sea 0/4 zur 3/18 bar 4/9 mel 1/3 syd 0/0
+  CAPE>=500 in a wet hour: flags 85 precision 45% catches 33% F1 0.38 | catches by city: chi 8/28 new 4/11 mia 19/41 sea 0/4 zur 2/18 bar 4/9 mel 1/3 syd 0/0
+  CAPE>=800 in a wet hour: flags 69 precision 45% catches 27% F1 0.34 | catches by city: chi 6/28 new 3/11 mia 18/41 sea 0/4 zur 1/18 bar 2/9 mel 1/3 syd 0/0
+  CAPE>=1000 in a wet hour: flags 61 precision 44% catches 24% F1 0.31 | catches by city: chi 5/28 new 2/11 mia 18/41 sea 0/4 zur 1/18 bar 1/9 mel 0/3 syd 0/0
+  CAPE>=1500 in a wet hour: flags 38 precision 53% catches 18% F1 0.26 | catches by city: chi 3/28 new 2/11 mia 14/41 sea 0/4 zur 0/18 bar 1/9 mel 0/3 syd 0/0
+  CAPE>=500 any hour: flags 437 precision 20% catches 75% F1 0.31 | catches by city: chi 17/28 new 9/11 mia 41/41 sea 1/4 zur 11/18 bar 6/9 mel 1/3 syd 0/0
+  CAPE>=1000 any hour: flags 345 precision 21% catches 62% F1 0.31 | catches by city: chi 14/28 new 8/11 mia 41/41 sea 0/4 zur 5/18 bar 3/9 mel 0/3 syd 0/0
+  CAPE>=1500 any hour: flags 277 precision 23% catches 56% F1 0.33 | catches by city: chi 11/28 new 7/11 mia 41/41 sea 0/4 zur 2/18 bar 3/9 mel 0/3 syd 0/0
+  code or CAPE>=500 wet: flags 92 precision 48% catches 39% F1 0.43 | catches by city: chi 8/28 new 4/11 mia 19/41 sea 0/4 zur 7/18 bar 5/9 mel 1/3 syd 0/0

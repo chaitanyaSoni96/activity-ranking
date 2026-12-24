@@ -1,0 +1,15 @@
+newquay lead 1: n=364 height MAE 0.05 m (3%) scatter index 4% bias -0.00 | period MAE 0.17s | calm-wind surf score MAE 2.4
+newquay lead 3: n=364 height MAE 0.12 m (7%) scatter index 10% bias -0.00 | period MAE 0.41s | calm-wind surf score MAE 5.6
+newquay lead 5: n=364 height MAE 0.21 m (12%) scatter index 20% bias -0.05 | period MAE 0.58s | calm-wind surf score MAE 8.3
+newquay lead 6: n=364 height MAE 0.26 m (15%) scatter index 22% bias -0.06 | period MAE 0.77s | calm-wind surf score MAE 9.9
+newquay lead 7: n=364 height MAE 0.34 m (19%) scatter index 29% bias -0.07 | period MAE 0.98s | calm-wind surf score MAE 11.9
+biarritz lead 1: n=364 height MAE 0.04 m (2%) scatter index 3% bias -0.01 | period MAE 0.15s | calm-wind surf score MAE 1.5
+biarritz lead 3: n=364 height MAE 0.12 m (7%) scatter index 11% bias -0.02 | period MAE 0.46s | calm-wind surf score MAE 5.1
+biarritz lead 5: n=364 height MAE 0.17 m (10%) scatter index 15% bias -0.03 | period MAE 0.64s | calm-wind surf score MAE 6.6
+biarritz lead 6: n=364 height MAE 0.19 m (12%) scatter index 18% bias -0.05 | period MAE 0.75s | calm-wind surf score MAE 7.2
+biarritz lead 7: n=364 height MAE 0.26 m (16%) scatter index 27% bias -0.07 | period MAE 0.86s | calm-wind surf score MAE 9.4
+bondi lead 1: n=364 height MAE 0.04 m (3%) scatter index 5% bias -0.01 | period MAE 0.21s | calm-wind surf score MAE 1.4
+bondi lead 3: n=364 height MAE 0.09 m (8%) scatter index 10% bias -0.03 | period MAE 0.53s | calm-wind surf score MAE 4.1
+bondi lead 5: n=364 height MAE 0.11 m (10%) scatter index 14% bias -0.03 | period MAE 0.61s | calm-wind surf score MAE 4.6
+bondi lead 6: n=364 height MAE 0.13 m (12%) scatter index 16% bias -0.02 | period MAE 0.69s | calm-wind surf score MAE 5.0
+bondi lead 7: n=364 height MAE 0.18 m (16%) scatter index 22% bias -0.04 | period MAE 0.89s | calm-wind surf score MAE 7.3

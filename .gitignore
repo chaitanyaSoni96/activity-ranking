@@ -1,0 +1,8 @@
+.DS_Store
+*.xcodeproj
+*.xcworkspace
+Derived/
+.build/
+DerivedData/
+xcuserdata/
+__pycache__/

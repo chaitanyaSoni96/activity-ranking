@@ -1,0 +1,17 @@
+seattle: warning days 6 {'High Wind Warning': 1, 'Wind Advisory': 6} | AUC sustained 0.987 gust 0.995 full-day gust 0.983 | median gust on warning days 71
+chicago: warning days 10 {'Wind Advisory': 9, 'High Wind Warning': 3} | AUC sustained 0.956 gust 0.968 full-day gust 0.959 | median gust on warning days 66
+newyork: warning days 9 {'Wind Advisory': 8, 'High Wind Warning': 1} | AUC sustained 0.963 gust 0.990 full-day gust 0.992 | median gust on warning days 64
+truckee: warning days 7 {'Wind Advisory': 6, 'High Wind Warning': 1} | AUC sustained 0.839 gust 0.947 full-day gust 0.978 | median gust on warning days 62
+santacruz: warning days 4 {'High Wind Warning': 1, 'Wind Advisory': 3} | AUC sustained 0.963 gust 0.976 full-day gust 0.972 | median gust on warning days 50
+pooled % of days with an official wind warning, by gust: 0-40: 0% (n=1487) | 40-50: 2% (n=200) | 50-60: 9% (n=78) | 60-70: 24% (n=33) | 70-80: 69% (n=16) | 80-200: 67% (n=6)
+  gust>=45: flags 214, precision 16%, catches 94%
+  gust>=50: flags 133, precision 23%, catches 83%
+  gust>=55: flags 90, precision 31%, catches 78%
+  gust>=60: flags 55, precision 42%, catches 64%
+  gust>=65: flags 32, precision 53%, catches 47%
+  gust>=70: flags 22, precision 68%, catches 42%
+  sustained>=25: flags 213, precision 13%, catches 75%
+  sustained>=30: flags 80, precision 28%, catches 61%
+  sustained>=35: flags 24, precision 50%, catches 33%
+  sustained>=40: flags 8, precision 62%, catches 14%
+warning days with sustained<30: 14 <40: 31 of 36

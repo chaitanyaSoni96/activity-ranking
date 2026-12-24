@@ -1,0 +1,2 @@
+lead 4 n 540 {'ensemble spread in score': 0.46, 'forecast rain': 0.41, 'fixed +-2C,+-2mm nudge': 0.15, 'change since yesterday': 0.33} | wet (>=0.1mm) mean err 12.8 (n=252) dry 5.2 (n=288)
+lead 6 n 540 {'ensemble spread in score': 0.39, 'forecast rain': 0.39, 'fixed +-2C,+-2mm nudge': 0.16, 'change since yesterday': 0.32} | wet (>=0.1mm) mean err 14.7 (n=250) dry 7.0 (n=290)

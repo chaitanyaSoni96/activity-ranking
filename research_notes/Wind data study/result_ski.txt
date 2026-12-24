@@ -1,0 +1,33 @@
+davos n=172 spearman with measured peak gust: town wind 0.50, town gust 0.57, 700hPa 0.80 | AUC>=72: 0.78 0.79 0.92
+zermatt n=172 spearman with measured peak gust: town wind 0.65, town gust 0.71, 700hPa 0.81 | AUC>=72: 0.84 0.88 0.94
+engelberg n=165 spearman with measured peak gust: town wind 0.62, town gust 0.67, 700hPa 0.90 | AUC>=72: 0.85 0.85 0.96
+days 509 dangerous (peak gust>=72): 67
+700hPa bin: n, median peak gust, %>=60, %>=72, %>=89
+  0-20: 223 27 3% 0% 0%
+  20-30: 81 39 6% 2% 0%
+  30-40: 76 50 25% 13% 3%
+  40-50: 51 58 41% 14% 4%
+  50-60: 33 67 67% 27% 6%
+  60-70: 26 81 96% 73% 35%
+  70-80: 15 89 100% 100% 47%
+  80-200: 4 101 100% 100% 100%
+  town gust>=30: flags 57 precision 42% catches 36%
+  town gust>=35: flags 29 precision 55% catches 24%
+  town gust>=40: flags 14 precision 71% catches 15%
+  town gust>=50: flags 5 precision 80% catches 6%
+  town sustained>=10: flags 202 precision 25% catches 76%
+  town sustained>=15: flags 55 precision 31% catches 25%
+  town sustained>=20: flags 13 precision 62% catches 12%
+  town sustained>=30: flags 0 precision 0% catches 0%
+  700hPa>=40: flags 129 precision 42% catches 81%
+  700hPa>=45: flags 103 precision 51% catches 79%
+  700hPa>=50: flags 78 precision 60% catches 70%
+  700hPa>=55: flags 60 precision 73% catches 66%
+  700hPa>=60: flags 45 precision 84% catches 57%
+  700hPa>=65: flags 32 precision 94% catches 45%
+  700hPa>=70: flags 19 precision 100% catches 28%
+  700hPa>=80: flags 4 precision 100% catches 6%
+  per town 700hPa>=60 zermatt 4 3 of 15
+  per town 700hPa>=60 davos 11 7 of 16
+  per town 700hPa>=60 engelberg 30 28 of 36
+truckee warnings 7 AUC town wind 0.84 gust 0.95 700hPa 0.96

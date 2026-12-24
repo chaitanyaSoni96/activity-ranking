@@ -1,0 +1,48 @@
+current (default model)                      right 44 [40-49] catch 53 [47-60] CSI 0.32 [0.28-0.35] thunder-free flagged 7.8%
+ICON fields: code | CAPE>=t in a wet hour
+  t=300                                      right 44 [41-48] catch 80 [76-84] CSI 0.40 [0.37-0.44] thunder-free flagged 11.7% dCSI [0.04,0.12]
+  t=500                                      right 46 [43-50] catch 77 [72-81] CSI 0.41 [0.37-0.44] thunder-free flagged 10.4% dCSI [0.05,0.13]
+  t=800                                      right 50 [46-54] catch 73 [68-78] CSI 0.42 [0.38-0.46] thunder-free flagged 8.5% dCSI [0.06,0.15]
+  t=1000                                     right 52 [48-56] catch 70 [65-74] CSI 0.42 [0.39-0.46] thunder-free flagged 7.5% dCSI [0.06,0.15]
+  t=1500                                     right 56 [52-61] catch 64 [58-69] CSI 0.43 [0.38-0.47] thunder-free flagged 5.7% dCSI [0.06,0.15]
+  t=2000                                     right 58 [53-63] catch 57 [51-63] CSI 0.40 [0.36-0.45] thunder-free flagged 4.8% dCSI [0.04,0.13]
+  t=9999                                     right 59 [54-64] catch 50 [44-56] CSI 0.37 [0.32-0.42] thunder-free flagged 4.0% dCSI [0.01,0.10]
+  threshold chosen without the test city     right 51 [47-55] catch 65 [59-70] CSI 0.40 [0.36-0.44] thunder-free flagged 7.2% dCSI [0.04,0.12]
+    [('atl', 1500), ('chi', 1500), ('den', 1500), ('mia', 800), ('rom', 1500), ('zur', 1500), ('hou', 800), ('job', 1500), ('kan', 1000), ('mel', 1500), ('new', 1500), ('sao', 1500), ('sea', 1500), ('syd', 1500)]
+logistic on ICON fields, leave-one-city-out: AUC 0.913 Brier 0.0612 base-rate 0.0933 coef [-4.676  0.07   0.889  0.595]
+  p>=0.15                                    right 41 [37-45] catch 74 [69-79] CSI 0.36 [0.32-0.39] thunder-free flagged 12.6% dCSI [-0.00,0.08]
+  p>=0.2                                     right 47 [42-51] catch 70 [64-74] CSI 0.39 [0.35-0.43] thunder-free flagged 9.3% dCSI [0.03,0.11]
+  p>=0.25                                    right 52 [47-56] catch 65 [59-70] CSI 0.40 [0.36-0.44] thunder-free flagged 7.0% dCSI [0.04,0.13]
+  p>=0.3                                     right 57 [52-61] catch 62 [56-67] CSI 0.42 [0.37-0.46] thunder-free flagged 5.5% dCSI [0.05,0.14]
+   risk 0.00-0.05 days 2988 predicted 0.02 seen 0.02
+   risk 0.05-0.10 days 418 predicted 0.07 seen 0.10
+   risk 0.10-0.20 days 395 predicted 0.14 seen 0.14
+   risk 0.20-0.35 days 251 predicted 0.26 seen 0.24
+   risk 0.35-0.50 days 159 predicted 0.42 seen 0.43
+   risk 0.50-1.00 days 293 predicted 0.71 seen 0.68
+caps, day otherwise 85
+  binary 50, current default             thunder -18.7 [+0.0,+0.0] thunder-free -2.74 [+0.00,+0.00] ratio 6.8 [+0.0,+0.0] | thunder-free cut 25+ 7.8% | dry thunder-free cut 10+ 4.6%
+  binary 50, ICON code|1000 wet          thunder -24.4 [+2.9,+7.9] thunder-free -2.61 [-0.58,+0.30] ratio 9.3 [+1.2,+3.7] | thunder-free cut 25+ 7.5% | dry thunder-free cut 10+ 2.4%
+  binary 50, ICON code|500 wet           thunder -26.9 [+5.9,+10.4] thunder-free -3.63 [+0.47,+1.31] ratio 7.4 [-0.4,+1.6] | thunder-free cut 25+ 10.4% | dry thunder-free cut 10+ 4.8%
+  two-step: ICON code->50, 500 wet->70   thunder -21.5 [+0.4,+4.9] thunder-free -2.35 [-0.78,-0.05] ratio 9.1 [+1.2,+3.5] | thunder-free cut 25+ 4.0% | dry thunder-free cut 10+ 4.8%
+  two-step: ICON code->40, 500 wet->65   thunder -27.8 [+6.7,+11.5] thunder-free -3.07 [-0.07,+0.71] ratio 9.1 [+1.2,+3.4] | thunder-free cut 25+ 4.0% | dry thunder-free cut 10+ 4.8%
+  ramp ICON x(4..6,30), code->50         thunder -22.3 [+0.7,+6.7] thunder-free -1.64 [-1.51,-0.73] ratio 13.6 [+4.9,+8.8] | thunder-free cut 25+ 4.2% | dry thunder-free cut 10+ 0.0%
+thunder seen when: ICON code 0.59 (n 394); CAPE500 wet, no code 0.33 (n 385); neither 0.029 (n 3725)
+no-Miami check
+   current right 0.43 catch 0.57 CSI 0.33 fpr 0.076
+   ICON 1000 right 0.51 catch 0.64 CSI 0.40 fpr 0.062
+   ICON 500 right 0.46 catch 0.73 CSI 0.40 fpr 0.086
+  atlanta    thunder  48/354 | current right 59 catch 48 | ICON1000 right 55 catch 96 | ICON500 right 49 catch 98
+  chicago    thunder  27/362 | current right 42 catch 30 | ICON1000 right 46 catch 48 | ICON500 right 40 catch 52
+  denver     thunder  33/353 | current right 57 catch 12 | ICON1000 right 64 catch 27 | ICON500 right 55 catch 52
+  miami      thunder  87/362 | current right 52 catch 37 | ICON1000 right 55 catch 94 | ICON500 right 46 catch 94
+  rome       thunder  24/350 | current right 40 catch 67 | ICON1000 right 42 catch 67 | ICON500 right 40 catch 67
+  zurich     thunder  20/245 | current right 100 catch 35 | ICON1000 right 100 catch 35 | ICON500 right 100 catch 35
+  houston    thunder  56/354 | current right 58 catch 62 | ICON1000 right 54 catch 95 | ICON500 right 49 catch 96
+  joburg     thunder  55/350 | current right 46 catch 80 | ICON1000 right 62 catch 47 | ICON500 right 56 catch 64
+  kansascity thunder  25/354 | current right 44 catch 32 | ICON1000 right 37 catch 64 | ICON500 right 35 catch 68
+  melbourne  thunder   8/170 | current right 43 catch 75 | ICON1000 right 57 catch 50 | ICON500 right 56 catch 62
+  newyork    thunder  10/362 | current right 25 catch 30 | ICON1000 right 30 catch 70 | ICON500 right 29 catch 80
+  saopaulo   thunder  53/357 | current right 30 catch 91 | ICON1000 right 48 catch 74 | ICON500 right 41 catch 85
+  seattle    thunder   4/361 | current right 0 catch 0 | ICON1000 right 20 catch 25 | ICON500 right 20 catch 25
+  sydney     thunder  19/170 | current right 52 catch 84 | ICON1000 right 80 catch 42 | ICON500 right 72 catch 68

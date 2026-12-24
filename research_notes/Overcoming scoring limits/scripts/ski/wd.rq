@@ -1,0 +1,6 @@
+SELECT (COUNT(*) AS ?n) (COUNT(?c) AS ?coord) (COUNT(?e) AS ?elev) (COUNT(?h) AS ?hi) (COUNT(?l) AS ?lowp) WHERE {
+ { SELECT DISTINCT ?s WHERE { ?s wdt:P31/wdt:P279* wd:Q130003 } }
+ OPTIONAL{ SELECT ?s (SAMPLE(?x) AS ?c) WHERE {?s wdt:P31/wdt:P279* wd:Q130003; wdt:P625 ?x} GROUP BY ?s}
+ OPTIONAL{ SELECT ?s (SAMPLE(?x) AS ?e) WHERE {?s wdt:P31/wdt:P279* wd:Q130003; wdt:P2044 ?x} GROUP BY ?s}
+ OPTIONAL{ SELECT ?s (SAMPLE(?x) AS ?h) WHERE {?s wdt:P31/wdt:P279* wd:Q130003; wdt:P610 ?x} GROUP BY ?s}
+ OPTIONAL{ SELECT ?s (SAMPLE(?x) AS ?l) WHERE {?s wdt:P31/wdt:P279* wd:Q130003; wdt:P1589 ?x} GROUP BY ?s} }

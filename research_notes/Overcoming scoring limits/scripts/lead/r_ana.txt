@@ -1,0 +1,83 @@
+places ['zurich', 'chicago', 'melbourne', 'davos', 'engelberg', 'truckee', 'newquay', 'biarritz', 'bondi']
+INPUTS vs latest run, mean abs diff (mean signed diff) by lead days
+  T     | 1: 0.7 (-0.1) | 3: 1.2 (-0.0) | 5: 1.8 (-0.0) | 6: 2.2 (-0.1) | 7: 2.5 (-0.2)
+  rain  | 1: 0.9 (+0.2) | 3: 1.2 (+0.1) | 5: 1.4 (+0.1) | 6: 1.5 (+0.1) | 7: 1.6 (+0.1)
+  sun   | 1: 1.1 (-0.1) | 3: 1.7 (+0.6) | 5: 2.2 (+0.8) | 6: 2.5 (+0.9) | 7: 2.7 (+1.4)
+  w     | 1: 2.3 (-0.0) | 3: 3.1 (-0.3) | 5: 3.9 (-0.6) | 6: 4.4 (-0.6) | 7: 5.0 (-1.0)
+  g     | 1: 4.8 (-0.6) | 3: 6.7 (-0.3) | 5: 8.5 (-0.8) | 6: 9.3 (-0.1) | 7: 12.8 (-7.4)
+  snow  | 1: 0.1 (+0.1) | 3: 0.2 (+0.0) | 5: 0.2 (+0.0) | 6: 0.2 (+0.0) | 7: 0.2 (+0.0)
+DAY SCORES vs latest run: n, mean abs diff, signed bias, p90 abs, label changed %, moved 2+ labels %
+  ski      lead 1: n=450 MAE 0.8 bias +0.4 p90 2 label 1% two+ 0%
+  ski      lead 2: n=450 MAE 1.0 bias -0.0 p90 3 label 1% two+ 0%
+  ski      lead 3: n=450 MAE 1.1 bias -0.0 p90 4 label 3% two+ 0%
+  ski      lead 4: n=450 MAE 1.2 bias -0.0 p90 4 label 3% two+ 0%
+  ski      lead 5: n=450 MAE 1.4 bias -0.4 p90 5 label 4% two+ 0%
+  ski      lead 6: n=450 MAE 1.7 bias -0.6 p90 6 label 6% two+ 0%
+  ski      lead 7: n=450 MAE 1.6 bias +0.6 p90 6 label 5% two+ 0%
+  surf     lead 1: n=1092 MAE 4.4 bias +0.4 p90 7 label 12% two+ 2%
+  surf     lead 2: n=1092 MAE 6.8 bias -1.9 p90 15 label 20% two+ 3%
+  surf     lead 3: n=1092 MAE 7.8 bias -2.2 p90 19 label 24% two+ 2%
+  surf     lead 4: n=1092 MAE 8.4 bias -1.6 p90 21 label 25% two+ 3%
+  surf     lead 5: n=1092 MAE 9.6 bias -0.8 p90 26 label 28% two+ 4%
+  surf     lead 6: n=1092 MAE 10.7 bias -1.2 p90 31 label 31% two+ 5%
+  surf     lead 7: n=1092 MAE 12.7 bias -1.6 p90 33 label 35% two+ 6%
+  outdoor  lead 1: n=3276 MAE 5.1 bias -0.5 p90 14 label 16% two+ 1%
+  outdoor  lead 2: n=3276 MAE 6.6 bias -0.6 p90 19 label 20% two+ 1%
+  outdoor  lead 3: n=3276 MAE 7.5 bias -0.7 p90 22 label 23% two+ 2%
+  outdoor  lead 4: n=3276 MAE 8.5 bias -0.5 p90 25 label 26% two+ 2%
+  outdoor  lead 5: n=3276 MAE 9.8 bias -0.4 p90 29 label 28% two+ 4%
+  outdoor  lead 6: n=3276 MAE 11.1 bias -0.5 p90 32 label 31% two+ 4%
+  outdoor  lead 7: n=3276 MAE 11.8 bias -0.3 p90 33 label 33% two+ 5%
+  indoor   lead 1: n=3276 MAE 3.0 bias +0.3 p90 8 label 12% two+ 0%
+  indoor   lead 2: n=3276 MAE 3.9 bias +0.4 p90 11 label 16% two+ 0%
+  indoor   lead 3: n=3276 MAE 4.5 bias +0.4 p90 13 label 18% two+ 0%
+  indoor   lead 4: n=3276 MAE 5.1 bias +0.3 p90 15 label 20% two+ 0%
+  indoor   lead 5: n=3276 MAE 5.9 bias +0.2 p90 17 label 23% two+ 1%
+  indoor   lead 6: n=3276 MAE 6.6 bias +0.3 p90 19 label 27% two+ 1%
+  indoor   lead 7: n=3276 MAE 7.1 bias +0.2 p90 20 label 29% two+ 1%
+per place day-score MAE / label change at lead 1,3,5,6
+  ski     davos      1.2/1% 1.5/5% 1.8/8% 2.4/12%
+  ski     engelberg  0.8/0% 1.0/2% 1.5/1% 1.9/3%
+  ski     truckee    0.3/1% 0.7/2% 0.8/1% 0.8/3%
+  surf    newquay    3.9/12% 7.5/25% 10.9/32% 12.4/37%
+  surf    biarritz   4.1/12% 7.9/23% 8.5/26% 9.8/29%
+  surf    bondi      5.3/13% 8.1/23% 9.3/25% 10.1/28%
+  outdoor zurich     3.9/12% 7.1/20% 9.6/27% 10.2/27%
+  outdoor chicago    6.9/20% 9.7/30% 11.2/33% 11.8/33%
+  outdoor melbourne  4.9/14% 6.3/16% 9.0/22% 10.0/27%
+  outdoor davos      4.2/17% 5.9/23% 9.6/32% 10.0/36%
+  outdoor engelberg  4.6/15% 7.5/24% 10.2/32% 11.9/37%
+  outdoor truckee    3.3/12% 4.7/18% 7.3/20% 8.1/22%
+  outdoor newquay    5.8/17% 9.0/29% 11.9/39% 12.2/38%
+  outdoor biarritz   5.7/17% 8.8/24% 9.7/27% 13.1/34%
+  outdoor bondi      6.3/16% 8.2/21% 10.1/23% 12.4/24%
+  indoor  zurich     2.3/9% 4.3/18% 5.7/20% 6.1/27%
+  indoor  chicago    4.1/15% 5.8/22% 6.7/24% 7.1/26%
+  indoor  melbourne  3.0/17% 3.8/19% 5.4/27% 6.0/33%
+  indoor  davos      2.5/9% 3.5/13% 5.7/21% 6.0/21%
+  indoor  engelberg  2.8/10% 4.5/18% 6.1/22% 7.1/25%
+  indoor  truckee    2.0/7% 2.8/10% 4.4/19% 4.9/22%
+  indoor  newquay    3.5/16% 5.4/22% 7.1/24% 7.3/24%
+  indoor  biarritz   3.4/13% 5.3/22% 5.8/26% 7.8/32%
+  indoor  bondi      3.8/15% 4.9/20% 6.1/23% 7.4/32%
+WEEK: weeks 3222
+  ski      n=432 week MAE 0.8 bias -0.2 p90 2 label changed 2% | best day differs 14%, points lost by going on forecast best day 0.4
+  surf     n=1074 week MAE 3.3 bias -1.4 p90 7 label changed 7% | best day differs 35%, points lost by going on forecast best day 3.2
+  outdoor  n=3222 week MAE 2.1 bias -0.3 p90 5 label changed 5% | best day differs 48%, points lost by going on forecast best day 3.2
+  indoor   n=3222 week MAE 2.4 bias +0.3 p90 5 label changed 14% | best day differs 46%, points lost by going on forecast best day 4.5
+  order all: n=3222 any change 8% top changed 6% mean regret 0.2
+  order zurich: n=358 any change 3% top changed 3% mean regret 0.2
+  order chicago: n=358 any change 3% top changed 3% mean regret 0.2
+  order melbourne: n=358 any change 0% top changed 0% mean regret 0.0
+  order davos: n=358 any change 5% top changed 3% mean regret 0.0
+  order engelberg: n=358 any change 7% top changed 4% mean regret 0.3
+  order truckee: n=358 any change 3% top changed 3% mean regret 0.1
+  order newquay: n=358 any change 24% top changed 15% mean regret 0.7
+  order biarritz: n=358 any change 17% top changed 15% mean regret 0.7
+  order bondi: n=358 any change 6% top changed 5% mean regret 0.1
+  adjacent-pair flip rate by forecast gap: 0-3: 38% (n=350) | 3-5: 16% (n=245) | 5-10: 9% (n=587) | 10-15: 3% (n=511) | 15-20: 1% (n=417) | 20-100: 0% (n=3260)
+  'close' if gap<3: marks 7% of pairs, catches 53% of flips
+  'close' if gap<5: marks 11% of pairs, catches 68% of flips
+  'close' if gap<8: marks 18% of pairs, catches 86% of flips
+  'close' if gap<10: marks 22% of pairs, catches 90% of flips
+  'close' if gap<15: marks 32% of pairs, catches 96% of flips
