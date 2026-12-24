@@ -82,3 +82,4 @@ The user paused approval of the design and asked for research into its known lim
 | 33 | Surf wind direction | Show it, don't score it | User | Score it; leave it out | Scoring it did not improve the overall score at the one beach tested |
 | 34 | Design | Approved, including the AI's small calls on snow jumps, missing data, storm backup, reasons and wording | User | - | - |
 | 35 | Build process | The user reviews the plan, then the AI builds it straight through, stopping for decisions | User | Check in after each stage; skip the plan review | - |
+| 36 | Build plan | Approved: 16 steps, scoring core first | User | Show a screen sooner; trim it first | - |
