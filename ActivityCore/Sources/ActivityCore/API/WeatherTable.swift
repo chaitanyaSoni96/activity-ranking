@@ -1,0 +1,71 @@
+import Foundation
+
+/// Open-Meteo's column format: `{"time": [...], "field": [1.0, null, ...]}`.
+struct WeatherTable: Decodable {
+    let times: [String]
+    private let columns: [String: [Double?]]
+
+    private struct Key: CodingKey {
+        let stringValue: String
+        var intValue: Int? { nil }
+        init(stringValue: String) { self.stringValue = stringValue }
+        init?(intValue: Int) { nil }
+    }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: Key.self)
+        times = try container.decode([String].self, forKey: Key(stringValue: "time"))
+        var columns: [String: [Double?]] = [:]
+        for key in container.allKeys where key.stringValue != "time" {
+            columns[key.stringValue] = try container.decode([Double?].self, forKey: key)
+        }
+        guard columns.values.allSatisfy({ [count = times.count] in $0.count == count }) else { throw APIError.unexpectedResponse }
+        self.columns = columns
+    }
+
+    /// Known values by day. Times are already local to the place, so clock changes need no special care.
+    func byDay(_ field: String, daytimeOnly: Bool = true) -> [CalendarDay: [Double]] {
+        var result: [CalendarDay: [Double]] = [:]
+        for (time, value) in zip(times, columns[field] ?? []) {
+            guard let value, !daytimeOnly || Self.isDaytime(time) else { continue }
+            result[Self.day(time), default: []].append(value)
+        }
+        return result
+    }
+
+    func value(_ field: String, at row: Int) -> Double? {
+        columns[field]?[row]
+    }
+
+    /// For daily tables, where each row is a day.
+    func daily(_ field: String) -> [CalendarDay: Double] {
+        byDay(field, daytimeOnly: false).compactMapValues(\.first)
+    }
+
+    static func day(_ time: String) -> CalendarDay { CalendarDay(String(time.prefix(10))) }
+
+    /// 08:00-18:00, both ends included.
+    static func isDaytime(_ time: String) -> Bool {
+        guard let hour = Int(time.dropFirst(11).prefix(2)) else { return false }
+        return (8...18).contains(hour)
+    }
+}
+
+struct ForecastResponse: Decodable {
+    let hourly: WeatherTable
+    let daily: WeatherTable?
+}
+
+struct SearchResponse: Decodable {
+    struct Result: Decodable {
+        let id: Int
+        let name: String
+        let latitude: Double
+        let longitude: Double
+        let country: String?
+        let admin1: String?
+    }
+
+    /// Missing when nothing matched.
+    let results: [Result]?
+}

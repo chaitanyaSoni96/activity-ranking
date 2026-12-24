@@ -1,0 +1,74 @@
+import Foundation
+import Testing
+@testable import ActivityCore
+
+struct WeatherDecodingTests {
+    private func forecast(hourly: [String: Any], daily: [String: Any]) throws -> ForecastResponse {
+        try JSONDecoder().decode(ForecastResponse.self, from: JSONSerialization.data(withJSONObject: ["hourly": hourly, "daily": daily]))
+    }
+
+    @Test func falseSnowJumpIsRemovedFromARealResponse() throws {
+        let town = try Fixture.forecast("mayrhofen_town")
+        let days = try #require(town.daily).times.map { CalendarDay($0) }
+        let raw = town.hourly.byDay("snow_depth", daytimeOnly: false).compactMapValues { $0.max() }
+        let snowfall = try #require(town.daily).daily("snowfall_sum")
+        let repaired = WeekWeather.snowDepth(town, days: days)
+        var jumps = 0
+        for (yesterday, today) in zip(days, days.dropFirst()) {
+            let new = try #require(snowfall[today]) / 100
+            if try #require(raw[today]) > #require(raw[yesterday]) + new + 0.1 { jumps += 1 }
+            #expect(try #require(repaired[today]) <= #require(repaired[yesterday]) + new + 1e-9)
+        }
+        #expect(jumps > 0, "The recording should contain the jump this guards against")
+    }
+
+    @Test func realSnowfallStillCounts() throws {
+        let response = try forecast(
+            hourly: ["time": ["2026-01-01T12:00", "2026-01-02T12:00", "2026-01-03T12:00"], "snow_depth": [0.2, 0.5, 0.9]],
+            daily: ["time": ["2026-01-01", "2026-01-02", "2026-01-03"], "snowfall_sum": [0, 30, 10]]
+        )
+        let depth = WeekWeather.snowDepth(response, days: ["2026-01-01", "2026-01-02", "2026-01-03"].map { CalendarDay($0) })
+        #expect(depth.sorted { $0.key < $1.key }.map { ($0.value * 100).rounded() } == [20, 50, 60])
+    }
+
+    @Test func onlyDaytimeHoursCountAndClockChangesAreHarmless() throws {
+        // Clocks go back: 01:00 appears twice. The night gust and the 19:00 value must be ignored.
+        let times = ["01:00", "01:00", "07:00", "08:00", "18:00", "19:00"].map { "2026-11-01T\($0)" }
+        let table = try forecast(hourly: ["time": times, "x": [90, 95, 80, 1, 3, 99]], daily: ["time": ["2026-11-01"]]).hourly
+        #expect(table.byDay("x") == [CalendarDay("2026-11-01"): [1, 3]])
+    }
+
+    private func storm(_ code: Any, _ cape: Any, _ rain: Any) throws -> WeatherTable {
+        try forecast(hourly: ["time": ["2026-07-01T15:00"], "weather_code": [code], "cape": [cape], "precipitation": [rain]], daily: ["time": ["2026-07-01"]]).hourly
+    }
+
+    @Test func stormFlagUsesIconAndFallsBackPerHour() throws {
+        let day = CalendarDay("2026-07-01")
+        let calm = try storm(3, 0, 0), thunder = try storm(95, 0, 0)
+        #expect(WeekWeather.stormyDays(town: calm, icon: thunder)[day] == true)
+        #expect(WeekWeather.stormyDays(town: thunder, icon: calm)[day] == false)
+        #expect(WeekWeather.stormyDays(town: thunder, icon: nil)[day] == true)
+        #expect(try WeekWeather.stormyDays(town: thunder, icon: storm(NSNull(), 0, 0))[day] == true)
+        #expect(try WeekWeather.stormyDays(town: storm(NSNull(), 0, 0), icon: nil)[day] == nil)
+    }
+
+    @Test func instabilityNeedsRain() throws {
+        let day = CalendarDay("2026-07-01")
+        #expect(try WeekWeather.stormyDays(town: storm(3, 1000, 0.1), icon: nil)[day] == true)
+        #expect(try WeekWeather.stormyDays(town: storm(3, 3000, 0), icon: nil)[day] == false)
+        #expect(try WeekWeather.stormyDays(town: storm(3, 999, 5), icon: nil)[day] == false)
+    }
+
+    @Test func gustsBelowSustainedWindAreRaisedAndMissingInputsGiveNoScore() throws {
+        let hours = ["2026-07-01T12:00", "2026-07-02T12:00"]
+        let town = try forecast(
+            hourly: ["time": hours, "wind_speed_10m": [30, 20], "wind_gusts_10m": [10, NSNull()], "wind_direction_10m": [270, 90],
+                     "precipitation": [0, 0], "snow_depth": [0, 0], "weather_code": [1, 1], "cape": [0, 0]],
+            daily: ["time": ["2026-07-01", "2026-07-02"], "temperature_2m_max": [20, NSNull()], "snowfall_sum": [0, 0],
+                    "sunshine_duration": [3600, 3600], "daylight_duration": [36000, 36000]]
+        )
+        let week = try WeekWeather(town: town, storm: nil, sea: nil, skiArea: nil, ski: nil)
+        #expect(week.days[0].outdoor?.gust == 30)
+        #expect(week.days[1].outdoor == nil)
+    }
+}
