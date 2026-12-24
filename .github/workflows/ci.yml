@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the scoring core
+        run: swift test --package-path ActivityCore
+      - name: Install Tuist at the pinned version
+        run: brew install mise && mise trust && mise install
+      - name: Generate the Xcode project
+        run: mise exec -- tuist generate --no-open
+      - name: Test the app
+        run: >
+          xcodebuild test
+          -workspace ActivityRanking.xcworkspace
+          -scheme ActivityRanking
+          -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
+          -parallel-testing-enabled NO
