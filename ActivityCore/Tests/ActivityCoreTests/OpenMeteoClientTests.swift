@@ -52,6 +52,19 @@ struct OpenMeteoClientTests {
         #expect(storm.days.allSatisfy { $0.outdoor != nil })
     }
 
+    @Test func oneDroppedConnectionIsRetried() async throws {
+        let http = FakeHTTP(place: "mayrhofen", drops: [.ski: 1, .town: 1])
+        let week = try await client(http).week(for: Fixture.place("mayrhofen"))
+        #expect(week.days.allSatisfy { $0.ski != nil && $0.outdoor != nil })
+        #expect(await http.urls.count == 6)
+    }
+
+    @Test func retriesOnlyOnce() async throws {
+        let http = FakeHTTP(place: "newquay", drops: [.search: 2])
+        await #expect(throws: URLError.self) { try await client(http).search("Newquay") }
+        #expect(await http.urls.count == 2)
+    }
+
     @Test func failedTownForecastFailsTheWeek() async throws {
         await #expect(throws: APIError.badStatus(500)) {
             try await client(FakeHTTP(place: "london", failing: [.town])).week(for: Fixture.place("london"))

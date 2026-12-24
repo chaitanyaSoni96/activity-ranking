@@ -26,10 +26,13 @@ actor FakeHTTP: HTTPClient {
 
     private let place: String
     private let failing: Set<Kind>
+    private var dropsLeft: [Kind: Int]
     private(set) var urls: [URL] = []
 
-    init(place: String, failing: Set<Kind> = []) {
+    /// `drops` is how many times each request loses its connection before it works.
+    init(place: String, failing: Set<Kind> = [], drops: [Kind: Int] = [:]) {
         self.place = place
+        dropsLeft = drops
         self.failing = failing
     }
 
@@ -38,6 +41,10 @@ actor FakeHTTP: HTTPClient {
               let response = HTTPURLResponse(url: url, statusCode: failing.contains(kind) ? 500 : 200, httpVersion: nil, headerFields: nil)
         else { throw URLError(.badURL) }
         urls.append(url)
+        if let left = dropsLeft[kind], left > 0 {
+            dropsLeft[kind] = left - 1
+            throw URLError(.networkConnectionLost)
+        }
         let file = kind == .search ? "search_\(place)" : "\(place)_\(kind.rawValue)"
         return (failing.contains(kind) ? Data() : try Fixture.data(file), response)
     }

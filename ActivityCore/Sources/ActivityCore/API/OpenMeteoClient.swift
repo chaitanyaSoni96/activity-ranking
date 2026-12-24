@@ -63,9 +63,31 @@ public struct OpenMeteoClient: WeatherService {
         guard var components = URLComponents(string: base) else { throw APIError.unexpectedResponse }
         components.queryItems = query.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }
         guard let url = components.url else { throw APIError.unexpectedResponse }
-        let (data, response) = try await http.data(for: URLRequest(url: url, timeoutInterval: 15))
+        return try JSONDecoder().decode(Response.self, from: await load(URLRequest(url: url, timeoutInterval: 10)))
+    }
+
+    /// Tries a second time if the connection drops or the server has a problem, because Open-Meteo does both now and then.
+    private func load(_ request: URLRequest) async throws -> Data {
+        do {
+            return try await loadOnce(request)
+        } catch let error where Self.isWorthRetrying(error) {
+            try Task.checkCancellation()
+            return try await loadOnce(request)
+        }
+    }
+
+    private func loadOnce(_ request: URLRequest) async throws -> Data {
+        let (data, response) = try await http.data(for: request)
         guard let status = (response as? HTTPURLResponse)?.statusCode else { throw APIError.unexpectedResponse }
         guard status == 200 else { throw APIError.badStatus(status) }
-        return try JSONDecoder().decode(Response.self, from: data)
+        return data
+    }
+
+    private static func isWorthRetrying(_ error: any Error) -> Bool {
+        switch error {
+        case APIError.badStatus(500...): true
+        case let error as URLError: ![.cancelled, .notConnectedToInternet].contains(error.code)
+        default: false
+        }
     }
 }
