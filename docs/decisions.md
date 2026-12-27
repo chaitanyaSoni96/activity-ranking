@@ -87,7 +87,7 @@ The user paused approval of the design and asked for research into its known lim
 ## 2026-12-25, found while building
 
 - **One retry added (AI, for the user to review).** On a live run the Mayrhofen ski request failed, so the app's top activity went missing. A request is now tried a second time if the connection drops or the server fails. Being offline is not retried.
-- **Open: say when storm data is missing.** On another live run the ICON request appears to have failed twice. The app fell back to the town forecast, as designed, and showed Newquay surfing at 61 for a day that ICON's storm forecast limits to 30, with nothing on screen to say so.
+- **Say when storm data is missing (settled on 27 December, decision 39).** On another live run the ICON request appears to have failed twice. The app fell back to the town forecast, as designed, and showed Newquay surfing at 61 for a day that ICON's storm forecast limits to 30, with nothing on screen to say so.
 - **Dates checked across time zones.** With the Mac at 25 December in India, Mayrhofen, Newquay and London started on the 24th and Sydney on the 25th.
 
 **From an independent code review (a fresh AI reviewer that hadn't seen the reasoning).** Its claims were checked before anything was changed.
@@ -96,4 +96,4 @@ The user paused approval of the design and asked for research into its known lim
 - **Fixed: slow requests.** The wait per try is now 6 seconds, so a stalled request holds the screen for about 12 seconds at most.
 - **Fixed: weak tests.** The ski-area test now names the expected area, and the wind direction shown for surfing is tested.
 - **Accepted as a known limit: clock changes.** Open-Meteo uses one UTC offset per response, so days after a change are read an hour off.
-- **Open: failed refresh.** If a refresh fails, the old ranking stays with no message.
+- **Failed refresh (settled on 27 December, decision 39).** If a refresh failed, the old ranking stayed with no message.

@@ -6,7 +6,9 @@ extension WeekWeather {
 
         let wind = Wind(town.hourly)
         let stormy = Self.stormyDays(town: town.hourly, icon: storm?.hourly)
-        let rain = town.hourly.byDay("precipitation").mapValues { $0.reduce(0, +) }
+        // A total with an hour missing would look drier than it is.
+        let hours = town.hourly.daytimeHours
+        let rain = town.hourly.byDay("precipitation").filter { $1.count == hours[$0] }.mapValues { $0.reduce(0, +) }
         let temperature = townDaily.daily("temperature_2m_max")
         let sunshine = townDaily.daily("sunshine_duration")
         let daylight = townDaily.daily("daylight_duration")
@@ -30,7 +32,8 @@ extension WeekWeather {
                 return DayWeather(day: day, outdoor: outdoor, surf: surf, ski: skiDays[day])
             },
             ski: skiArea.map { ski == nil ? .failed : .area($0) } ?? .noneNearby,
-            surf: sea == nil ? .failed : waveHeight.isEmpty ? .noSea : .available
+            surf: sea == nil ? .failed : waveHeight.isEmpty ? .noSea : .available,
+            hasStormForecast: storm != nil
         )
     }
 

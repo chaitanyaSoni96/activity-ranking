@@ -33,8 +33,36 @@ struct RankingModelTests {
     @Test func failedRefreshKeepsTheRanking() async {
         let model = RankingModel(place: .newquay, weather: FakeWeather(weeks: [.success(.sample()), offline]))
         await model.load()
+        #expect(!model.isShowingEarlierForecast)
         await model.load()
         #expect(model.state == .loaded(WeekRanking(.sample())))
+        #expect(model.isShowingEarlierForecast)
+    }
+
+    @Test(arguments: [WeekWeather.sample(rain: 20, surf: .failed), .sample(rain: 20, hasStormForecast: false)])
+    func refreshThatLosesDataKeepsTheRankingUntilOneWorks(partial: WeekWeather) async {
+        let model = RankingModel(place: .newquay, weather: FakeWeather(weeks: [.success(.sample()), .success(partial), .success(.sample(rain: 5))]))
+        await model.load()
+        await model.load()
+        #expect(model.state == .loaded(WeekRanking(.sample())))
+        #expect(model.isShowingEarlierForecast)
+        await model.load()
+        #expect(model.state == .loaded(WeekRanking(.sample(rain: 5))))
+        #expect(!model.isShowingEarlierForecast)
+    }
+
+    @Test func refreshStillMissingTheSameDataReplacesTheRanking() async {
+        let model = RankingModel(place: .newquay, weather: FakeWeather(weeks: [.success(.sample(surf: .failed)), .success(.sample(rain: 20, surf: .failed))]))
+        await model.load()
+        await model.load()
+        #expect(model.state == .loaded(WeekRanking(.sample(rain: 20, surf: .failed))))
+        #expect(!model.isShowingEarlierForecast)
+    }
+
+    @Test func leavingTheScreenIsNotAFailure() async {
+        let model = RankingModel(place: .newquay, weather: FakeWeather(weeks: [.failure(URLError(.cancelled))], isCancelledMidway: true))
+        await Task { await model.load() }.value
+        #expect(model.state == .loading)
     }
 
     @Test func refreshReplacesTheRanking() async {

@@ -53,6 +53,12 @@ struct SearchModelTests {
         #expect(await weather.searches == ["Newquay"])
     }
 
+    @Test func resultsThatArriveAfterCancellationAreDropped() async {
+        let model = model(FakeWeather(places: .success([.newquay]), isCancelledMidway: true), query: "Newquay")
+        await Task { await model.search() }.value
+        #expect(model.state == .loading)
+    }
+
     @Test func typingAgainDuringThePauseSkipsTheOldSearch() async {
         let weather = FakeWeather(places: .success([.newquay]))
         let model = SearchModel(weather: weather, pause: { try await Task.sleep(for: .seconds(60)) })

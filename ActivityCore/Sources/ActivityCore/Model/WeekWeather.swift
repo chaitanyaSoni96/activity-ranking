@@ -10,10 +10,13 @@ public struct WeekWeather: Equatable, Sendable {
     public let days: [DayWeather]
     public let ski: SkiSource
     public let surf: SurfSource
+    /// False when storms had to come from the town forecast, which catches fewer of them.
+    public let hasStormForecast: Bool
 
-    public init(days: [DayWeather], ski: SkiSource, surf: SurfSource) {
+    public init(days: [DayWeather], ski: SkiSource, surf: SurfSource, hasStormForecast: Bool = true) {
         self.days = days
         self.ski = ski
         self.surf = surf
+        self.hasStormForecast = hasStormForecast
     }
 }

@@ -66,6 +66,8 @@ struct OpenMeteoClientTests {
 
         let storm = try await client(FakeHTTP(place: "chicago", failing: [.storm])).week(for: Fixture.place("chicago"))
         #expect(storm.days.allSatisfy { $0.outdoor != nil })
+        #expect(!storm.hasStormForecast)
+        #expect(sea.hasStormForecast)
     }
 
     @Test func oneDroppedConnectionIsRetried() async throws {

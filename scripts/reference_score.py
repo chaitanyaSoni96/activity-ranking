@@ -87,6 +87,11 @@ def repaired_depth(response, days):
     return out
 
 
+def rain_total(response):
+    """No total for a day with an hour missing, because it would look drier than it is."""
+    return {day: None if any(v is None for _, v in hours) else sum(v for _, v in hours) for day, hours in by_day(response, "precipitation").items()}
+
+
 def gusts(response):
     wind, gust = reduce(response, "wind_speed_10m", max), reduce(response, "wind_gusts_10m", max)
     return wind, {d: None if wind[d] is None else max(wind[d], gust[d] if gust[d] is not None else 0) for d in wind}
@@ -123,7 +128,7 @@ def score_place(name, area):
     days = town["daily"]["time"]
     wind, gust = gusts(town)
     storm_flag = storms(town, storm)
-    rain = reduce(town, "precipitation", sum)
+    rain = rain_total(town)
     temp, sun, light = (daily(town, f) for f in ("temperature_2m_max", "sunshine_duration", "daylight_duration"))
     mean = lambda v: sum(v) / len(v)
     height, period = reduce(sea, "wave_height", mean), reduce(sea, "wave_period", mean)

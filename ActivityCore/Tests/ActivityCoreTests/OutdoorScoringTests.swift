@@ -26,6 +26,10 @@ struct OutdoorScoringTests {
         #expect(abs(score { $0.maxTemperature = 35 }.value - 65) < 1e-9)
     }
 
+    @Test func polarNightReadsAsNoSun() {
+        #expect(score { $0.maxTemperature = 0; $0.sunShare = 0 }.reasons == ["High of 0°C", "No sun"])
+    }
+
     @Test func onlyDrawbacksOfFivePointsOrMoreAreMentioned() {
         #expect(score { $0.rain = 5; $0.wind = 36 }.reasons == ["Rain 5 mm", "Wind 36 km/h"])
         #expect(score { $0.rain = 5; $0.wind = 34 }.reasons == ["Rain 5 mm"])

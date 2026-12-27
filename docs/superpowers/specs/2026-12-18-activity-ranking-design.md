@@ -20,7 +20,7 @@ Weather comes from Open-Meteo, with no key needed. Its data is CC BY 4.0. The sk
 
 | Request | Used for | Fields |
 |---|---|---|
-| Geocoding | Search | id, name, latitude, longitude, elevation, country, admin1, timezone |
+| Geocoding | Search | id, name, latitude, longitude, country, admin1 to admin3, feature_code |
 | Town forecast | Outdoor, surf wind, town snow | Hourly: wind_speed_10m, wind_gusts_10m, wind_direction_10m, precipitation, snow_depth, weather_code, cape. Daily: temperature_2m_max, snowfall_sum, sunshine_duration, daylight_duration |
 | Storm forecast (`models=icon_seamless`) | Storm flag | Hourly: weather_code, cape, precipitation |
 | Marine | Surf | Hourly: wave_height, wave_period |
@@ -29,6 +29,7 @@ Weather comes from Open-Meteo, with no key needed. Its data is CC BY 4.0. The sk
 - Requests use `timezone=auto` and `forecast_days=7`: today plus 6 days, on the place's calendar.
 - Opening a place sends 3 requests in parallel, or 4 near a ski area.
 - A search with no matches returns no `results` key; treat it as an empty list.
+- Keep only towns and cities (feature codes starting `PPL`), because the search also returns airports, islands and mountain ranges.
 
 **Finding the ski area.** The app bundles 3,384 areas (174 KB): operating, downhill, at least one lift and 100 m of height difference. Among those within 25 km of the town, pick the highest `lifts / (km + 5)^2`. A committed script builds the list.
 
@@ -41,8 +42,10 @@ Weather comes from Open-Meteo, with no key needed. Its data is CC BY 4.0. The sk
 | Marine is all nulls (inland) | Surfing is "Not available here" |
 | No ski area within 25 km | Skiing shows "No ski area within 25 km" |
 | Ski-area forecast fails | Skiing shows "Couldn't load"; the rest still ranks |
-| Storm forecast fails, or has empty hours | Use the town forecast's storm fields for those hours |
-| One input missing for a day | No score for that activity that day; never treated as zero |
+| Storm forecast fails | Use the town forecast's storm fields, and say "Storm forecast didn't load, so storm warnings may be missing." |
+| Storm forecast has empty hours | Use the town forecast's storm fields for those hours |
+| A refresh fails, or brings back less than is already shown | Keep the earlier ranking and say "Couldn't refresh. Showing the earlier forecast." |
+| One input missing for a day | No score for that activity that day; never treated as zero. One missing daytime hour of rain counts as missing |
 
 **Hourly to daily (08:00-18:00 local, both ends included):** wind and gusts use the maximum; waves use the mean; rain uses the sum. Snow depth uses the full-day maximum. The wind direction shown is the one at the windiest hour.
 
@@ -129,7 +132,7 @@ ActivityCore/                local Swift package, Foundation only
 
 ## 5. Screens
 
-**Search.** Searches as you type after a 300 ms pause and at least 2 letters; a new letter cancels the previous request. Rows show the name, region and country. States: prompt, loading, no matches, error with Retry.
+**Search.** Searches as you type after a 300 ms pause and at least 2 letters; a new letter cancels the previous request. Rows show the name, region and country, plus the district when two rows would otherwise look the same. States: prompt, loading, no matches, error with Retry.
 
 **Ranking.** The place, the date range, then four cards in ranked order. Each card shows rank, icon, name, week score with label, a 7-bar strip, and the best day with its reasons. Tapping a card expands its 7 days in place, each with date, score, label and reasons.
 
@@ -146,9 +149,9 @@ Accessibility: each bar reads as "Friday, 82, Great", cards announce expanded or
 
 ## 6. Checking it works
 
-- **Core tests (`swift test`):** band edges, every limit, each scorer on hand-built days, missing values, week score, ties, labels at 74.5 and 75, time windows across a daylight-saving change, and decoding recorded responses (coastal, inland, ski area, ICON storms, no matches, missing region), the snow-jump repair on the real Mayrhofen response, and the ski-area pick for 11 ski towns and for London and Madrid.
+- **Core tests (`swift test`):** band edges, every limit, each scorer on hand-built days, missing values, week score, ties, labels at 74.5 and 75, a recorded week in which the clocks change, and decoding recorded responses (coastal, inland, ski area, ICON storms, no matches, missing region), the snow-jump repair on the real Mayrhofen response, and the ski-area pick for 11 ski towns and for London and Madrid.
 - **Cross-check:** the Swift scores must match a separate Python version on the same recorded days. The existing `score.py` predates the ski-area and ICON changes, so it is updated to the final rules first.
-- **View-model tests:** debounce, cancellation, each partial failure, close call, retry.
+- **View-model tests:** short queries, cancellation, late results, partial failures, failed and partly failed refreshes, retry.
 - **UI smoke test:** launch, search, open a place, expand a card, using recorded data.
 - **By hand:** run in the iOS 27.2 simulator with live data for an alpine, a coastal and an inland town. iOS 18 is compiled for but not run unless we install that simulator.
 - **CI:** one GitHub Actions macOS job runs all tests. It first runs when the repo is pushed, at the end.

@@ -3,6 +3,12 @@ public struct WeekRanking: Equatable, Sendable {
     public let activities: [RankedActivity]
     /// The top two are too close for the order to mean much.
     public let isCloseCall: Bool
+    /// Forecasts that didn't load. The town forecast is never here, because nothing ranks without it.
+    public let missing: Set<Source>
+
+    public enum Source: Sendable {
+        case ski, sea, storms
+    }
 
     private static let closeCallMargin = 5.0
 
@@ -17,6 +23,11 @@ public struct WeekRanking: Equatable, Sendable {
                 default: a.activity.rawValue < b.activity.rawValue
                 }
             }
+        var missing: Set<Source> = []
+        if week.ski == .failed { missing.insert(.ski) }
+        if week.surf == .failed { missing.insert(.sea) }
+        if !week.hasStormForecast { missing.insert(.storms) }
+        self.missing = missing
         let scores = activities.compactMap(\.weekScore)
         isCloseCall = scores.count >= 2 && scores[0] - scores[1] <= Self.closeCallMargin
     }

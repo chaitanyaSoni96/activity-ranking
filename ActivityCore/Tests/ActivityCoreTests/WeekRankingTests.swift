@@ -48,6 +48,12 @@ struct WeekRankingTests {
         #expect(try find(.surfing, in: week(outdoor: [day], surfSource: .failed)).unavailable == .couldNotLoad)
     }
 
+    @Test func namesTheForecastsThatDidNotLoad() {
+        let days = [DayWeather(day: CalendarDay("2026-12-20"), outdoor: day, surf: nil, ski: nil)]
+        #expect(WeekRanking(WeekWeather(days: days, ski: .noneNearby, surf: .noSea)).missing.isEmpty)
+        #expect(WeekRanking(WeekWeather(days: days, ski: .failed, surf: .failed, hasStormForecast: false)).missing == [.ski, .sea, .storms])
+    }
+
     @Test func noDataAtAllLeavesNothingRanked() {
         let ranking = week(outdoor: [nil, nil])
         #expect(ranking.activities.allSatisfy { $0.weekScore == nil && $0.unavailable != nil })
@@ -60,7 +66,7 @@ struct WeekRankingTests {
     }
 
     // Surf scores 100 here; a gust of 50 + n/3 limits outdoor to 100 - n.
-    @Test(arguments: [(4.9, true), (5.1, false)])
+    @Test(arguments: [(4.99, true), (5.01, false)])
     func closeCallNeedsAGapOfFiveOrLess(gap: Double, expected: Bool) {
         let ranking = week(outdoor: [gusty(50 + gap / 3)], surf: [swell], surfSource: .available)
         #expect(ranking.isCloseCall == expected)

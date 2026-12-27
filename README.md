@@ -44,7 +44,7 @@ A week's score is the average of its best 3 days, or of all 7 for indoor. The ex
 - Skiers go to the slopes, not the town. The app scores the best ski area within 25 km, at its top height, from a bundled [OpenSkiData](https://openskidata.org) list.
 - Surfing needs wave data, which the Forecast API lacks, so the app also uses Open-Meteo's Marine API.
 - Daytime is what matters: wind, rain, waves and storms count from 08:00 to 18:00 at the place.
-- Missing data gives no score rather than a zero. If the ski or wave request fails, only that activity is affected. If the storm request fails, the app uses the town forecast instead, which catches fewer storms.
+- Missing data gives no score rather than a zero. If the ski or wave request fails, only that activity is affected. If the storm request fails, the app uses the town forecast instead, which catches fewer storms, and says so. If a refresh fails, the earlier ranking stays, with a note.
 
 ## Known limits
 

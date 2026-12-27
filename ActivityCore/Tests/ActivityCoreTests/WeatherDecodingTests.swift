@@ -105,10 +105,10 @@ struct WeatherDecodingTests {
         #expect(week.days[1].outdoor == nil)
     }
 
-    private func townDay(daylight: Double, wind: [Double] = [10, 10], directions: [Double] = [0, 0]) throws -> WeekWeather {
+    private func townDay(daylight: Double, wind: [Double] = [10, 10], directions: [Double] = [0, 0], rain: [Any] = [0, 0]) throws -> WeekWeather {
         let town = try forecast(
             hourly: ["time": ["2026-12-24T09:00", "2026-12-24T15:00"], "wind_speed_10m": wind, "wind_gusts_10m": [20, 20], "wind_direction_10m": directions,
-                     "precipitation": [0, 0], "snow_depth": [0, 0], "weather_code": [1, 1], "cape": [0, 0]],
+                     "precipitation": rain, "snow_depth": [0, 0], "weather_code": [1, 1], "cape": [0, 0]],
             daily: ["time": ["2026-12-24"], "temperature_2m_max": [2], "snowfall_sum": [0], "sunshine_duration": [0], "daylight_duration": [daylight]]
         )
         let sea = try forecast(hourly: ["time": ["2026-12-24T09:00", "2026-12-24T15:00"], "wave_height": [1, 1], "wave_period": [9, 9]], daily: ["time": ["2026-12-24"]])
@@ -117,6 +117,11 @@ struct WeatherDecodingTests {
 
     @Test func polarNightCountsAsNoSunNotMissingData() throws {
         #expect(try townDay(daylight: 0).days[0].outdoor?.sunShare == 0)
+    }
+
+    @Test func aMissingRainHourGivesNoScoreRatherThanADryDay() throws {
+        #expect(try townDay(daylight: 3600).days[0].outdoor?.rain == 0)
+        #expect(try townDay(daylight: 3600, rain: [0, NSNull()]).days[0].outdoor == nil)
     }
 
     @Test func windDirectionComesFromTheWindiestHour() throws {

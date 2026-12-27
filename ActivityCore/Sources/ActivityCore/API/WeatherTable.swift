@@ -34,6 +34,11 @@ struct WeatherTable: Decodable {
         return result
     }
 
+    /// How many 08:00-18:00 rows each day has, known or not.
+    var daytimeHours: [CalendarDay: Int] {
+        times.filter(Self.isDaytime).reduce(into: [:]) { $0[Self.day($1), default: 0] += 1 }
+    }
+
     func value(_ field: String, at row: Int) -> Double? {
         columns[field]?[row]
     }

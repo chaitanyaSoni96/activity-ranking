@@ -11,7 +11,7 @@ enum OutdoorScoring {
             factors: [
                 Factor(measure: .rain, weight: 0.40, score: rain(day.rain), text: Text.rain(day.rain)),
                 Factor(measure: .temperature, weight: 0.35, score: temperature(day.maxTemperature), text: Text.high(day.maxTemperature)),
-                Factor(measure: .sun, weight: 0.15, score: sun(day.sunShare), text: "Sunny \(Text.whole(day.sunShare * 100))% of daylight"),
+                Factor(measure: .sun, weight: 0.15, score: sun(day.sunShare), text: Text.sun(day.sunShare)),
                 Factor(measure: .wind, weight: 0.10, score: wind(day.wind), text: Text.wind(day.wind)),
             ],
             limits: [
