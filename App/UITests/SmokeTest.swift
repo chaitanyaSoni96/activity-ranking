@@ -6,7 +6,7 @@ final class SmokeTest: XCTestCase {
     func testSearchToExpandedCard() {
         let fixtures = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../ActivityCore/Tests/ActivityCoreTests/Fixtures").standardized
         let app = XCUIApplication()
-        app.launchEnvironment = ["RECORDED_RESPONSES": fixtures.path(), "RECORDED_PLACE": "newquay"]
+        app.launchEnvironment = ["RECORDED_RESPONSES": fixtures.path(percentEncoded: false), "RECORDED_PLACE": "newquay"]
         app.launch()
 
         let field = app.searchFields.firstMatch
