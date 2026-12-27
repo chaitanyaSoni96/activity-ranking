@@ -16,6 +16,22 @@ struct OpenMeteoClientTests {
         #expect(singapore.first?.detail == "Singapore")
     }
 
+    @Test func searchKeepsOnlyTowns() async throws {
+        // The recording also has the country, its island, an airport, a road and a park.
+        let singapore = try await client(FakeHTTP(place: "singapore")).search("Singapore")
+        #expect(singapore.map(\.detail) == ["Singapore", "Limpopo, South Africa", "Singapore"])
+        let newquay = try await client(FakeHTTP(place: "newquay")).search("Newquay")
+        #expect(newquay.map(\.name) == ["Newquay"])
+    }
+
+    @Test func townsThatWouldLookTheSameShowTheirDistrict() async throws {
+        let places = try await client(FakeHTTP(place: "munster")).search("Münster")
+        #expect(places.count == 10)
+        #expect(Set(places.map { $0.name + $0.detail }).count == 10)
+        #expect(places.map(\.detail).contains("Haut-Rhin, Grand Est, France"))
+        #expect(places.first?.detail == "North Rhine-Westphalia, Germany")
+    }
+
     @Test func searchWithNoMatchesIsEmpty() async throws {
         #expect(try await client(FakeHTTP(place: "none")).search("zzzzqqq").isEmpty)
     }
@@ -57,6 +73,34 @@ struct OpenMeteoClientTests {
         let week = try await client(http).week(for: Fixture.place("mayrhofen"))
         #expect(week.days.allSatisfy { $0.ski != nil && $0.outdoor != nil })
         #expect(await http.urls.count == 6)
+    }
+
+    @Test func oneServerErrorIsRetried() async throws {
+        let http = FakeHTTP(place: "newquay", serverErrors: [.search: 1])
+        #expect(try await client(http).search("Newquay").count == 1)
+        #expect(await http.urls.count == 2)
+    }
+
+    @Test func beingOfflineIsNotRetried() async throws {
+        let http = FakeHTTP(place: "newquay", drops: [.search: 1], dropCode: .notConnectedToInternet)
+        await #expect(throws: URLError.self) { try await client(http).search("Newquay") }
+        #expect(await http.urls.count == 1)
+    }
+
+    @Test func asksForSevenDaysAndWaitsSixSeconds() async throws {
+        let http = FakeHTTP(place: "mayrhofen")
+        _ = try await client(http).week(for: Fixture.place("mayrhofen"))
+        #expect(await http.urls.allSatisfy { $0.query()?.contains("forecast_days=7") == true })
+        #expect(await http.timeouts == [6, 6, 6, 6])
+    }
+
+    @Test func aCancelledWeekIsNotPassedOffAsAPartialOne() async throws {
+        let client = try client(FakeHTTP(place: "newquay"))
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await client.week(for: Fixture.place("newquay"))
+        }
+        await #expect(throws: CancellationError.self) { try await task.value }
     }
 
     @Test func retriesOnlyOnce() async throws {

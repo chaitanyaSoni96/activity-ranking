@@ -65,8 +65,25 @@ struct SearchResponse: Decodable {
         let longitude: Double
         let country: String?
         let admin1: String?
+        let admin2: String?
+        let admin3: String?
+        let feature_code: String?
     }
 
     /// Missing when nothing matched.
     let results: [Result]?
+
+    /// Towns and cities only: the search also returns airports, islands and mountain ranges.
+    var places: [Place] {
+        let towns = (results ?? []).filter { $0.feature_code?.hasPrefix("PPL") ?? true }.prefix(10)
+        let lookalikes = Dictionary(grouping: towns) { [$0.name, $0.admin1, $0.country] }
+        return towns.map { town in
+            let others = lookalikes[[town.name, town.admin1, town.country]] ?? []
+            var district: String?
+            if others.count > 1 {
+                district = Set(others.map(\.admin2)).count == others.count ? town.admin2 : town.admin3 ?? town.admin2
+            }
+            return Place(id: town.id, name: town.name, district: district, region: town.admin1, country: town.country, latitude: town.latitude, longitude: town.longitude)
+        }
+    }
 }

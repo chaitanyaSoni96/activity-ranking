@@ -15,10 +15,8 @@ public struct OpenMeteoClient: WeatherService {
     }
 
     public func search(_ name: String) async throws -> [Place] {
-        let response: SearchResponse = try await get(Self.searchURL, ["name": name, "count": "10", "language": "en", "format": "json"])
-        return (response.results ?? []).map {
-            Place(id: $0.id, name: $0.name, region: $0.admin1, country: $0.country, latitude: $0.latitude, longitude: $0.longitude)
-        }
+        let response: SearchResponse = try await get(Self.searchURL, ["name": name, "count": "20", "language": "en", "format": "json"])
+        return response.places
     }
 
     /// Only the town forecast is essential. If another request fails, just the activity that needs it is affected.

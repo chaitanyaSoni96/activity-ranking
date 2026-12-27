@@ -27,26 +27,34 @@ actor FakeHTTP: HTTPClient {
     private let place: String
     private let failing: Set<Kind>
     private var dropsLeft: [Kind: Int]
+    private var serverErrorsLeft: [Kind: Int]
+    private let dropCode: URLError.Code
     private(set) var urls: [URL] = []
+    private(set) var timeouts: [TimeInterval] = []
 
-    /// `drops` is how many times each request loses its connection before it works.
-    init(place: String, failing: Set<Kind> = [], drops: [Kind: Int] = [:]) {
+    /// `drops` and `serverErrors` are how many times each request goes wrong before it works.
+    init(place: String, failing: Set<Kind> = [], drops: [Kind: Int] = [:], dropCode: URLError.Code = .networkConnectionLost, serverErrors: [Kind: Int] = [:]) {
         self.place = place
         dropsLeft = drops
+        self.dropCode = dropCode
+        serverErrorsLeft = serverErrors
         self.failing = failing
     }
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
-        guard let url = request.url, let kind = Self.kind(url),
-              let response = HTTPURLResponse(url: url, statusCode: failing.contains(kind) ? 500 : 200, httpVersion: nil, headerFields: nil)
-        else { throw URLError(.badURL) }
+        guard let url = request.url, let kind = Self.kind(url) else { throw URLError(.badURL) }
         urls.append(url)
+        timeouts.append(request.timeoutInterval)
+        let errorsLeft = serverErrorsLeft[kind] ?? 0
+        serverErrorsLeft[kind] = errorsLeft - 1
+        let isFailing = failing.contains(kind) || errorsLeft > 0
+        guard let response = HTTPURLResponse(url: url, statusCode: isFailing ? 500 : 200, httpVersion: nil, headerFields: nil) else { throw URLError(.badURL) }
         if let left = dropsLeft[kind], left > 0 {
             dropsLeft[kind] = left - 1
-            throw URLError(.networkConnectionLost)
+            throw URLError(dropCode)
         }
         let file = kind == .search ? "search_\(place)" : "\(place)_\(kind.rawValue)"
-        return (failing.contains(kind) ? Data() : try Fixture.data(file), response)
+        return (isFailing ? Data() : try Fixture.data(file), response)
     }
 
     static func kind(_ url: URL) -> Kind? {
