@@ -17,6 +17,13 @@ struct SkiAreaFinderTests {
         #expect(try SkiAreaFinder.bundled().area(latitude: latitude, longitude: longitude) == nil)
     }
 
+    // 0.01 degrees of latitude is 1.11 km.
+    @Test(arguments: [(0.22, true), (0.23, false)])
+    func looksNoFurtherThan25Km(degrees: Double, isFound: Bool) {
+        let hill = SkiArea(name: "Hill", latitude: 47 + degrees, longitude: 11, base: 1000, top: 2000, lifts: 5)
+        #expect((SkiAreaFinder(areas: [hill]).area(latitude: 47, longitude: 11) != nil) == isFound)
+    }
+
     @Test func prefersABigAreaOverATinyNearerOne() {
         let tiny = SkiArea(name: "Tiny", latitude: 47, longitude: 11.01, base: 500, top: 700, lifts: 1)
         let big = SkiArea(name: "Big", latitude: 47, longitude: 11.05, base: 600, top: 2400, lifts: 40)

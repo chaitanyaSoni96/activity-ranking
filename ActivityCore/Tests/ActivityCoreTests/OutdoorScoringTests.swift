@@ -21,6 +21,16 @@ struct OutdoorScoringTests {
         #expect(result.reasons.first == "High of 5°C")
     }
 
+    @Test func hotDaysLoseTemperaturePoints() {
+        #expect(abs(score { $0.maxTemperature = 30 }.value - 89.5) < 1e-9)
+        #expect(abs(score { $0.maxTemperature = 35 }.value - 65) < 1e-9)
+    }
+
+    @Test func onlyDrawbacksOfFivePointsOrMoreAreMentioned() {
+        #expect(score { $0.rain = 5; $0.wind = 36 }.reasons == ["Rain 5 mm", "Wind 36 km/h"])
+        #expect(score { $0.rain = 5; $0.wind = 34 }.reasons == ["Rain 5 mm"])
+    }
+
     @Test func gustsLimitTheWholeDay() {
         #expect(score { $0.gust = 50 }.value > 99)
         #expect(abs(score { $0.gust = 65 }.value - 55) < 1e-9)

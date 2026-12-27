@@ -35,4 +35,10 @@ struct SkiScoringTests {
     @Test func warmDaysLoseTemperaturePoints() {
         #expect(abs(score { $0.maxTemperature = 15 }.value - 80) < 1e-9)
     }
+
+    @Test func bitterColdLosesTemperaturePoints() {
+        #expect(abs(score { $0.maxTemperature = -10 }.value - 100) < 1e-9)
+        #expect(abs(score { $0.maxTemperature = -20 }.value - 86) < 1e-9)
+        #expect(abs(score { $0.maxTemperature = -30 }.value - 80) < 1e-9)
+    }
 }

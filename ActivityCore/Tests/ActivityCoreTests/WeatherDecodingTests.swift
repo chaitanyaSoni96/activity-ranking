@@ -37,6 +37,35 @@ struct WeatherDecodingTests {
         #expect(table.byDay("x") == [CalendarDay("2026-11-01"): [1, 3]])
     }
 
+    /// Recorded for London over 25 October 2026. The whole response has one UTC offset, so every day still
+    /// has 24 hours and a score, but the days on the other side of the change are read an hour off.
+    @Test func aWeekWhenTheClocksChangeHasSevenFullDays() throws {
+        let town = try Fixture.forecast("london_clock_change")
+        #expect(town.hourly.byDay("wind_speed_10m", daytimeOnly: false).values.map(\.count) == Array(repeating: 24, count: 7))
+        #expect(town.hourly.byDay("wind_speed_10m").values.map(\.count) == Array(repeating: 11, count: 7))
+        let week = try WeekWeather(town: town, storm: nil, sea: nil, skiArea: nil, ski: nil)
+        #expect(week.days.map(\.day.iso) == (23...29).map { "2026-10-\($0)" })
+        #expect(week.days.allSatisfy { $0.outdoor != nil })
+    }
+
+    @Test func columnsOfDifferentLengthsAreRejected() {
+        #expect(throws: APIError.unexpectedResponse) { try forecast(hourly: ["time": ["2026-07-01T12:00"], "x": [1, 2]], daily: ["time": ["2026-07-01"]]) }
+    }
+
+    @Test(arguments: [(0.6, 0.2), (0.2, 0.6)])
+    func skiingUsesTheDeeperOfTownAndSkiArea(town: Double, area: Double) throws {
+        func response(depth: Double) throws -> ForecastResponse {
+            try forecast(
+                hourly: ["time": ["2026-01-01T12:00"], "wind_speed_10m": [10], "wind_gusts_10m": [20], "wind_direction_10m": [0],
+                         "precipitation": [0], "snow_depth": [depth], "weather_code": [1], "cape": [0]],
+                daily: ["time": ["2026-01-01"], "temperature_2m_max": [0], "snowfall_sum": [0], "sunshine_duration": [0], "daylight_duration": [36000]]
+            )
+        }
+        let hill = SkiArea(name: "Hill", latitude: 47, longitude: 11, base: 1000, top: 2000, lifts: 5)
+        let week = try WeekWeather(town: response(depth: town), storm: nil, sea: nil, skiArea: hill, ski: response(depth: area))
+        #expect(week.days[0].ski?.snowDepth == 0.6)
+    }
+
     private func storm(_ code: Any, _ cape: Any, _ rain: Any) throws -> WeatherTable {
         try forecast(hourly: ["time": ["2026-07-01T15:00"], "weather_code": [code], "cape": [cape], "precipitation": [rain]], daily: ["time": ["2026-07-01"]]).hourly
     }
@@ -49,6 +78,11 @@ struct WeatherDecodingTests {
         #expect(WeekWeather.stormyDays(town: thunder, icon: nil)[day] == true)
         #expect(try WeekWeather.stormyDays(town: thunder, icon: storm(NSNull(), 0, 0))[day] == true)
         #expect(try WeekWeather.stormyDays(town: storm(NSNull(), 0, 0), icon: nil)[day] == nil)
+    }
+
+    @Test(arguments: [(94, false), (95, true), (96, true), (97, true), (98, true), (99, true)])
+    func thunderCodesAreStorms(code: Int, expected: Bool) throws {
+        #expect(try WeekWeather.stormyDays(town: storm(code, 0, 0), icon: nil)[CalendarDay("2026-07-01")] == expected)
     }
 
     @Test func instabilityNeedsRain() throws {
