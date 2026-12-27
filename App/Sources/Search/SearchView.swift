@@ -38,7 +38,7 @@ struct SearchView: View {
                     VStack(alignment: .leading) {
                         Text(place.name).font(.headline)
                         if !place.detail.isEmpty {
-                            Text(place.detail).font(.subheadline).foregroundStyle(.secondary)
+                            Text(place.detail).font(.subheadline).foregroundStyle(.quietText)
                         }
                     }
                 }

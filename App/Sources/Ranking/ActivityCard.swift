@@ -29,7 +29,7 @@ struct ActivityCard: View {
                     Label(activity.activity.title, systemImage: activity.activity.symbol).font(.headline)
                     Text((activity.unavailable ?? .noData).message).font(.subheadline)
                 }
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.quietText)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("card-\(activity.activity)")
             }
@@ -61,7 +61,7 @@ struct ActivityCard: View {
             if let best = activity.bestDay, let bestScore = best.score {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Best on \(best.day.formatted(.dateTime.weekday(.wide)))")
-                    Text(bestScore.reasons.joined(separator: " · ")).foregroundStyle(.secondary)
+                    Text(bestScore.reasons.joined(separator: " · ")).foregroundStyle(.quietText)
                 }
                 .font(.subheadline)
             }
@@ -76,7 +76,7 @@ struct ActivityCard: View {
     private var chevron: some View {
         Image(systemName: "chevron.down")
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.quietText)
             .rotationEffect(.degrees(isExpanded ? 180 : 0))
     }
 
@@ -98,7 +98,7 @@ struct ActivityCard: View {
     }
 
     private func note(_ text: String) -> some View {
-        Text(text).font(.footnote).foregroundStyle(.secondary)
+        Text(text).font(.footnote).foregroundStyle(.quietText)
     }
 
     private func spokenSummary(_ score: Double) -> String {
@@ -136,17 +136,19 @@ struct DayStrip: View {
             ForEach(Array(days.enumerated()), id: \.element.id) { index, day in
                 VStack(spacing: 4) {
                     ZStack(alignment: .bottom) {
-                        RoundedRectangle(cornerRadius: 4).fill(.quaternary)
+                        RoundedRectangle(cornerRadius: 4).fill(Color(.tertiarySystemFill))
                         if let score = day.score {
+                            // The outline keeps the lighter bars easy to see.
                             RoundedRectangle(cornerRadius: 4)
-                                .fill(ScoreLabel(score.value).color.opacity(Self.isLessCertain(index) ? 0.45 : 1))
+                                .fill(ScoreLabel(score.value).color.opacity(Self.isLessCertain(index) ? 0.35 : 1))
+                                .strokeBorder(ScoreLabel(score.value).color)
                                 .frame(height: max(3, height * score.value / 100))
                         }
                     }
                     .frame(height: height)
                     Text(day.day.formatted(.dateTime.weekday(.narrow)))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.quietText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                 }
@@ -175,10 +177,10 @@ private struct DayRow: View {
                 }
             }
             if let reasons = day.score?.reasons, !reasons.isEmpty {
-                Text(reasons.joined(separator: " · ")).foregroundStyle(.secondary)
+                Text(reasons.joined(separator: " · ")).foregroundStyle(.quietText)
             }
             if let wind = day.windFrom {
-                Text("Wind from the \(wind.name)").foregroundStyle(.secondary)
+                Text("Wind from the \(wind.name)").foregroundStyle(.quietText)
             }
         }
         .font(.subheadline)
@@ -194,7 +196,7 @@ private struct DayRow: View {
         if let score = day.score {
             ScoreText(score: score.value)
         } else {
-            Text("No data").foregroundStyle(.secondary)
+            Text("No data").foregroundStyle(.quietText)
         }
     }
 }
