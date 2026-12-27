@@ -97,3 +97,21 @@ The user paused approval of the design and asked for research into its known lim
 - **Fixed: weak tests.** The ski-area test now names the expected area, and the wind direction shown for surfing is tested.
 - **Accepted as a known limit: clock changes.** Open-Meteo uses one UTC offset per response, so days after a change are read an hour off.
 - **Failed refresh (settled on 27 December, decision 39).** If a refresh failed, the old ranking stayed with no message.
+
+## 2026-12-27, a second independent review
+
+The user asked for a review of the finished app. A fresh AI reviewer checked it against the design, and its main claims were checked again before the user decided what to do.
+
+| # | Decision | Choice | Who | Other options | Why |
+|---|---|---|---|---|---|
+| 38 | Review findings | Fix all of them | User | Only the main ones; correct the documents only | - |
+| 39 | Missing data | Say when the storm forecast didn't load. Say when a refresh failed, and keep the earlier ranking if a refresh brings back less than is shown. "No sun" replaces "Sunny 0% of daylight" | User | Storm message only; neither | The app shouldn't look surer than its data |
+
+What was fixed:
+
+- **Search:** airports, islands and mountain ranges are gone, and towns that would look the same show their district. "Zermatt" used to list a heliport as a second, identical row.
+- **UI test:** it failed if the repo was cloned into a folder with a space in its path.
+- **A false claim:** the design and plan said a clock-change week was tested, and it wasn't. A recorded London week now covers it.
+- **Test gaps:** the reviewer made 21 small breaks and 12 got past the tests. All 21 are now caught. Of four more breaks in the new code, one got through until a test was added.
+- **Rain:** a day with an hour of rain data missing gets no score. Before, the missing hour counted as dry.
+- **Light mode:** bars now have at least 4:1 contrast with their track, and supporting text about 6:1, up from about 3.4:1 (calculated from the colour values).

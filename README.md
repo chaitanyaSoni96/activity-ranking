@@ -75,8 +75,11 @@ I started with a hunch about wind (sustained speed plus a gust limit) but no exp
 How the result was checked:
 
 - **Two implementations.** [A Python scorer](scripts/reference_score.py) written separately from the Swift must match it to within 0.01 on recorded responses for four places.
-- **Breaking it on purpose.** Four rules were changed one at a time, and the tests caught each one.
+- **Breaking it on purpose.** An independent AI reviewer made 21 small breaks in the core, and 12 got past the tests. Tests were added for those, and all 21 are now caught.
+- **Live data.** On 25 December, all 88 day and week scores the app showed for Mayrhofen, Newquay, London and Sydney matched the Python scorer on the same forecasts.
 - **Bad data.** Open-Meteo switches models mid-week, and snow depth can jump 30 cm with no snowfall. The app corrects this, and a test covers it using a real response.
+
+The commits follow the build plan step by step, but were often made in batches after several steps were finished, so their times don't show how long each took.
 
 ## Next steps
 
