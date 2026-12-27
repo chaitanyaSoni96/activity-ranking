@@ -75,7 +75,7 @@ struct RankingView: View {
 private struct Footer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Scores are guidance, not safety advice. Check local conditions before you go.").foregroundStyle(.primary)
+            Text("Scores are guidance, not safety advice. Check local conditions before you go.").foregroundStyle(Color.primary)
             Text("Weather data by [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0), summarised into scores.")
             Text("Ski areas from [OpenSkiData](https://openskidata.org) / OpenSkiMap.org, © OpenStreetMap contributors (ODbL), Skimap.org, Who’s On First, © Mapterhorn.")
         }
