@@ -32,6 +32,15 @@ struct OpenMeteoClientTests {
         #expect(places.first?.detail == "North Rhine-Westphalia, Germany")
     }
 
+    @Test func townsInTheSameDistrictShowTheNextLevelDown() throws {
+        func row(_ id: Int, _ admin3: String) -> String {
+            #"{"id": \#(id), "name": "Münster", "latitude": 50, "longitude": 8, "country": "Germany", "admin1": "Hesse", "admin2": "Darmstadt", "admin3": "\#(admin3)", "feature_code": "PPL"}"#
+        }
+        let json = #"{"results": [\#(row(1, "Wetteraukreis")), \#(row(2, "Darmstadt-Dieburg"))]}"#
+        let places = try JSONDecoder().decode(SearchResponse.self, from: Data(json.utf8)).places
+        #expect(places.map(\.detail) == ["Wetteraukreis, Hesse, Germany", "Darmstadt-Dieburg, Hesse, Germany"])
+    }
+
     @Test func searchWithNoMatchesIsEmpty() async throws {
         #expect(try await client(FakeHTTP(place: "none")).search("zzzzqqq").isEmpty)
     }
