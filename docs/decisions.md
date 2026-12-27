@@ -104,8 +104,27 @@ The user asked for a review of the finished app. A fresh AI reviewer checked it 
 
 | # | Decision | Choice | Who | Other options | Why |
 |---|---|---|---|---|---|
+| 37 | Extreme heat and cold | Limit outdoor sightseeing by the day's high: no limit from -10 to 35 C, sloping to 10 at 42 C and at -25 C | User, after seeing before and after scores | Only document it; start the cold limit at -15 C; reach 10 at 40 C and -20 C | A dry, calm, sunny day scored 65 at any temperature, so Marble Bar at 43-45 C ranked outdoor first |
 | 38 | Review findings | Fix all of them | User | Only the main ones; correct the documents only | - |
 | 39 | Missing data | Say when the storm forecast didn't load. Say when a refresh failed, and keep the earlier ranking if a refresh brings back less than is shown. "No sun" replaces "Sunny 0% of daylight" | User | Storm message only; neither | The app shouldn't look surer than its data |
+
+**Heat and cold evidence.** Earlier research rejected limiting a day by its temperature score, but it only covered mild climates, and this limit does nothing between -10 and 35 C.
+
+- Spain's [warning thresholds](https://www.aemet.es/documentos/es/eltiempo/prediccion/avisos/plan_meteoalerta/METEOALERTA_ANX1_Umbrales_y_niveles_de_aviso.pdf) have medians of 36 C (yellow), 39 C (orange) and 42 C (red) across 173 zones.
+- India [declares a heat wave](https://internal.imd.gov.in/section/nhac/dynamic/FAQ_heat_wave.pdf) at 45 C whatever is normal locally. [Finland](https://en.ilmatieteenlaitos.fi/warnings-on-hot-and-cold-weather) is stricter: its red heat warning starts at 35 C.
+- Finland's yellow cold warnings start at -20 C in the south and -30 C in the north.
+
+| Place | Daily highs | Outdoor | Indoor | Days outdoor is "Good" or better |
+|---|---|---|---|---|
+| Marble Bar, 7 days from 27 December | 43 to 45 C | 65 to 10 | 62 to 94 | 7 to 0 of 7 |
+| Yakutsk, same week | -42 to -37 C | 61 to 10 | 65 to 94 | 7 to 0 of 7 |
+| Harbin, same week | -20 to -6 C | 65 to 65 | 63 to 66 | 7 to 6 of 7 |
+| Phoenix, July 2026 | 34 to 47 C | 65 to 62 | 62 to 86 | 31 to 6 of 31 |
+| Delhi, 10 May to 10 June 2026 | 33 to 44 C | 67 to 67 | 62 to 81 | 30 to 8 of 32 |
+| Seville, 15 July to 15 August 2026 | 33 to 41 C | 70 to 70 | 61 to 67 | 32 to 22 of 32 |
+| Winnipeg, 10 January to 10 February 2026 | -26 to 4 C | 68 to 68 | 64 to 68 | 30 to 25 of 32 |
+
+Scores are before and after the limit, without the storm rule. Outdoor is the best 3 days and indoor the average of all days in the period.
 
 What was fixed:
 

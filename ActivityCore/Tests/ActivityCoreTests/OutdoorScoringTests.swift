@@ -26,6 +26,18 @@ struct OutdoorScoringTests {
         #expect(abs(score { $0.maxTemperature = 35 }.value - 65) < 1e-9)
     }
 
+    // Between -10 and 35 the limit does nothing: both ends keep the 65 a day gets for being dry, calm and sunny.
+    @Test(arguments: [(-40.0, 10.0), (-25, 10), (-17.5, 55), (-10, 65), (35, 65), (38.5, 55), (42, 10), (47, 10)])
+    func extremeHeatAndColdLimitTheDay(high: Double, expected: Double) {
+        #expect(abs(score { $0.maxTemperature = high }.value - expected) < 1e-9)
+    }
+
+    @Test func extremeHeatIsTheFirstReasonAndFavoursIndoor() {
+        let outdoor = score { $0.maxTemperature = 45 }
+        #expect(outdoor.reasons == ["High of 45°C"])
+        #expect(abs(IndoorScoring.score(outdoor: outdoor).value - 94) < 1e-9)
+    }
+
     @Test func polarNightReadsAsNoSun() {
         #expect(score { $0.maxTemperature = 0; $0.sunShare = 0 }.reasons == ["High of 0°C", "No sun"])
     }

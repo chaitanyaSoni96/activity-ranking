@@ -90,7 +90,7 @@ Limits: the wave height score itself; 25 if the period is under 5.5 s; sustained
 | Sunshine / daylight | 0.15 | (0,10) (0.8,100) |
 | Max sustained wind, km/h | 0.10 | (20,100) (50,0) |
 
-Limits: gusts (50,100) (80,10); 50 if a storm is flagged.
+Limits: gusts (50,100) (80,10); max temperature (-25,10) (-10,100) (35,100) (42,10); 50 if a storm is flagged.
 
 ### Indoor sightseeing
 

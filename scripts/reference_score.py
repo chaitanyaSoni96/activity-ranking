@@ -27,7 +27,7 @@ def outdoor(rain, temp, sun_share, wind, gust, storm):
             + .35 * band(temp, [(-10, 0), (10, 40), (15, 60), (20, 90), (24, 100), (30, 70), (35, 0)])
             + .15 * band(sun_share, [(0, 10), (.8, 100)])
             + .10 * band(wind, [(20, 100), (50, 0)]))
-    return min(base, band(gust, [(50, 100), (80, 10)]), 50 if storm else 100)
+    return min(base, band(gust, [(50, 100), (80, 10)]), band(temp, [(-25, 10), (-10, 100), (35, 100), (42, 10)]), 50 if storm else 100)
 
 
 def surfing(height, period, wind, storm):

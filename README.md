@@ -32,7 +32,7 @@ Each day's score is a weighted average of a few weather factors. Limits then cap
 |---|---|---|
 | Skiing | snow depth, temperature, fresh snow, wind, sun | thin snow, gusts |
 | Surfing | wave height, wave period, wind | flat or huge seas, short chop, strong wind, storms |
-| Outdoor | rain, temperature, sun, wind | gusts, storms |
+| Outdoor | rain, temperature, sun, wind | gusts, storms, extreme heat or cold |
 | Indoor | the reverse of outdoor, never below 40 | |
 
 A week's score is the average of its best 3 days, or of all 7 for indoor. The exact numbers are in the [design](docs/superpowers/specs/2026-12-18-activity-ranking-design.md#3-scoring).
@@ -50,7 +50,7 @@ A week's score is the average of its best 3 days, or of all 7 for indoor. The ex
 
 - **Skiing:** modelled snow can be 50 cm off and leaves out machine-made snow, so a low resort can score 0 while it's open. Gusts stand in for lift closures, checked at eight European mountains over one winter.
 - **Surfing:** ignores wind direction, shelter, tide and seabed. At the one beach with usable surf reports, the score didn't tell clean from messy water.
-- **Outdoor:** compared with 10,290 days of visitor counts in 10 cities, it puts two days of the same week in the right order 71% of the time (guessing gets 50%). Turnout isn't the same as enjoyment.
+- **Outdoor:** compared with 10,290 days of visitor counts in 10 cities, it puts two days of the same week in the right order 71% of the time (guessing gets 50%). Turnout isn't the same as enjoyment. The heat and cold limits come from official warning levels, not visitor counts, and don't adjust for what locals are used to.
 - **Storms:** about half of the warnings are right, and about two thirds of thunder days are caught. Expect worse later in the week.
 - **Later days:** six days ahead, outdoor and surf scores were about 11 points off, measured before the final ski and storm rules. The app draws days 5-7 lighter and says so.
 - **Weather models:** the km/h limits were set against Open-Meteo's current models and may need resetting when those change.

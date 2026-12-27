@@ -4,6 +4,8 @@ enum OutdoorScoring {
     private static let sun = Band((0, 10), (0.8, 100))
     private static let wind = Band((20, 100), (50, 0))
     private static let gustLimit = Band((50, 100), (80, 10))
+    /// A dry, calm, sunny day would otherwise score 65 at any temperature.
+    private static let temperatureLimit = Band((-25, 10), (-10, 100), (35, 100), (42, 10))
     private static let stormCap = 50.0
 
     static func score(_ day: OutdoorInputs) -> DayScore {
@@ -15,6 +17,7 @@ enum OutdoorScoring {
                 Factor(measure: .wind, weight: 0.10, score: wind(day.wind), text: Text.wind(day.wind)),
             ],
             limits: [
+                Limit(measure: .temperature, cap: temperatureLimit(day.maxTemperature), text: Text.high(day.maxTemperature)),
                 Limit(measure: .gust, cap: gustLimit(day.gust), text: Text.gusts(day.gust)),
                 Limit(measure: .storm, cap: day.stormy ? stormCap : 100, text: Text.storm),
             ]
